@@ -1,8 +1,8 @@
 %global             cbq_version v0.7.3
 
 %define rpmversion 3.10.0
-%define baserelease 55.el7
-%define specrelease 74%{?dist}
+%define baserelease 74.el7
+%define specrelease 87%{?dist}
 %define pkg_release %{specrelease}%{?buildid}
 
 Summary:            Advanced IP routing and network device configuration tools
@@ -14,247 +14,175 @@ URL:                http://kernel.org/pub/linux/utils/net/%{name}2/
 Source0:            %{name}-%{rpmversion}-%{baserelease}.tar.xz
 Source1:            cbq-0000.example
 Source2:            avpkt
-Patch0:             0001-man-lnstat-rewrite-manpage.patch
-Patch1:             0002-lnstat-fix-header-displaying-mechanism.patch
-Patch2:             0003-iproute2-Ignore-EADDRNOTAVAIL-errors-during-address-.patch
-Patch3:             0004-libnetlink-introduce-nc_flags.patch
-Patch4:             0005-ipaddress-simplify-ipaddr_flush.patch
-Patch5:             0006-ipaddress-fix-ipaddr_flush-for-Linux-3.1.patch
-Patch6:             0007-bridge-drop-reference-to-unused-option-embedded-from.patch
-Patch7:             0008-bridge-drop-man-page-fragment.patch
-Patch8:             0009-bridge-fdb-add-use-option-to-set-NTF_USE-flag-in-fdb.patch
-Patch9:             0010-ip-allow-ip-address-show-to-list-addresses-with-cert.patch
-Patch10:            0011-ip-extend-ip-address-man-page-to-reflect-the-recent-.patch
-Patch11:            0012-ip-address-fix-and-extend-documentation.patch
-Patch12:            0013-ip-address.8.in-fix-BNF-syntax-error.patch
-Patch13:            0014-man-ip-address-align-synopsis-with-help-output.patch
-Patch14:            0015-man-ip-address-document-mngtmpaddr-and-noprefixroute.patch
-Patch15:            0016-ss-return-1-if-an-unrecognized-option-was-given.patch
-Patch16:            0017-ss-add-support-for-bytes_acked-bytes_received.patch
-Patch17:            0018-ss-add-support-for-segs_in-and-segs_out.patch
-Patch18:            0019-ip-address-fix-oneline-mode-for-interfaces-with-VF.patch
-Patch19:            0020-neighbor-check-return-values.patch
-Patch20:            0021-gre-raising-the-size-of-the-buffer-holding-nl-messag.patch
-Patch21:            0022-Allow-specifying-bridge-port-STP-state-by-name-rathe.patch
-Patch22:            0023-fix-ip-force-batch-to-continue-on-errors.patch
-Patch23:            0024-ip-fix-exit-code-for-addrlabel.patch
-Patch24:            0025-link-dump-filter.patch
-Patch25:            0026-ip-return-correct-exit-code-on-route-failure.patch
-Patch26:            0027-ip-fix-exit-code-for-rule-failures.patch
-Patch27:            0028-libnetlink-add-size-argument-to-rtnl_talk.patch
-Patch28:            0029-libnetlink-don-t-confuse-variables-in-rtnl_talk.patch
-Patch29:            0030-man-ss-Fix-explanation-when-no-options-specified.patch
-Patch30:            0031-iproute-restrict-hoplimit-values-to-be-in-range-0-25.patch
-Patch31:            0032-iproute2-ip-route.8.in-minor-fixes.patch
-Patch32:            0033-ip-route-enable-per-route-ecn-settings-via-features-.patch
-Patch33:            0034-ip-route-add-congestion-control-metric.patch
-Patch34:            0035-ip-link-remove-warning-message.patch
-Patch35:            0036-route-ignore-RTAX_HOPLIMIT-of-value-1.patch
-Patch36:            0037-route-Fix-printing-of-locked-entries.patch
-Patch37:            0038-man-tc-add-man-page-for-fq-pacer.patch
-Patch38:            0039-man-fix-whatis-for-fq.patch
-Patch39:            0040-batch-support-quoted-strings.patch
-Patch40:            0041-tc-add-a-man-page-for-basic-filter.patch
-Patch41:            0042-tc-add-a-man-page-for-cgroup-filter.patch
-Patch42:            0043-tc-add-a-man-page-for-flow-filter.patch
-Patch43:            0044-tc-add-a-man-page-for-fw-filter.patch
-Patch44:            0045-tc-add-a-man-page-for-route-filter.patch
-Patch45:            0046-tc-add-a-man-page-for-tcindex-filter.patch
-Patch46:            0047-tc-add-a-man-page-for-u32-filter.patch
-Patch47:            0048-tc-ship-filter-man-pages-and-refer-to-them-in-tc.8.patch
-Patch48:            0049-xfrm-add-command-for-configuring-SPD-hash-table.patch
-Patch49:            0050-xfrm-revise-man-page-and-document-ip-xfrm-policy-set.patch
-Patch50:            0051-iplink-update-available-type-list.patch
-Patch51:            0052-iplink-add-support-for-bonding-netlink.patch
-Patch52:            0053-iproute2-finish-support-for-bonding-attributes.patch
-Patch53:            0054-introduce-support-for-slave-info-data.patch
-Patch54:            0055-iplink-add-support-for-bonding-slave.patch
-Patch55:            0056-iplink_bond-fix-arp_all_targets-parameter-name-in-ou.patch
-Patch56:            0057-iplink_bond-fix-parameter-value-matching.patch
-Patch57:            0058-iplink_bond_slave-show-mii_status-only-once.patch
-Patch58:            0059-iplink-can-fix-help-text-and-man-page.patch
-Patch59:            0060-ip-add-nlmon-as-a-device-type-to-help-message.patch
-Patch60:            0061-iproute2-allow-to-change-slave-options-via-type_slav.patch
-Patch61:            0062-add-help-command-to-bonding-master.patch
-Patch62:            0063-ip-link-Shortify-printing-the-usage-of-link-type.patch
-Patch63:            0064-iplink_bond-add-support-for-ad_actor-and-port_key-op.patch
-Patch64:            0065-bonding-export-3ad-actor-and-partner-port-state.patch
-Patch65:            0066-iplink-bonding-add-support-for-IFLA_BOND_TLB_DYNAMIC.patch
-Patch66:            0067-bond-fix-return-after-invarg.patch
-Patch67:            0068-ip-link-missing-options-in-bond-usage.patch
-Patch68:            0069-ip-remove-extra-newlines-at-end-of-file.patch
-Patch69:            0070-iplink-bond_slave-fix-ad_actor-partner_oper_port_sta.patch
-Patch70:            0071-add-bridge_slave-device-support.patch
-Patch71:            0072-add-bridge-master-device-support.patch
-Patch72:            0073-iplink_bridge-add-support-for-ageing_time.patch
-Patch73:            0074-iplink_bridge-add-support-for-stp_state.patch
-Patch74:            0075-iplink_bridge-add-support-for-priority.patch
-Patch75:            0076-iplink-use-the-short-format-to-print-help-info.patch
-Patch76:            0077-iplink-shortify-printing-the-usage-of-link-type.patch
-Patch77:            0078-iplink-add-ageing_time-stp_state-and-priority-for-br.patch
-Patch78:            0079-ip-link-consolidate-macvlan-and-macvtap.patch
-Patch79:            0080-ip-macvlan-support-MACVLAN_FLAG_NOPROMISC-flag.patch
-Patch80:            0081-iproute2-ip6gre-update-man-pages.patch
-Patch81:            0082-iproute-Descriptions-of-fou-and-gue-options-in-ip-li.patch
-Patch82:            0083-ip-link-Document-IPoIB-link-type-in-the-man-page.patch
-Patch83:            0084-iproute2-ip-link.8.in-Spelling-fixes.patch
-Patch84:            0085-man-ip-link-Add-missing-link-types-vti-ipvlan-nlmon.patch
-Patch85:            0086-man-ip-link-fix-a-typo.patch
-Patch86:            0087-man-ip-link-document-MACVLAN-MACVTAP-interface-types.patch
-Patch87:            0088-iplink-macvtap-fix-man-page.patch
-Patch88:            0089-iprule-Align-help-text-with-man-page-synopsis.patch
-Patch89:            0090-ipl2tp-Print-help-even-on-systems-without-l2tp-suppo.patch
-Patch90:            0091-ip-align-help-text-with-manpage.patch
-Patch91:            0092-ipaddrlabel-Improve-help-text-precision.patch
-Patch92:            0093-iplink-fix-help-text-syntax.patch
-Patch93:            0094-ipneigh-add-missing-proxy-keyword-to-help-text.patch
-Patch94:            0095-ipntable-Fix-typo-in-help-text.patch
-Patch95:            0096-iproute-TYPE-keyword-is-not-optional-fix-help-text-a.patch
-Patch96:            0097-iprule-add-missing-nat-keyword-to-help-text.patch
-Patch97:            0098-man-ip-address.8-Minor-syntax-fixes.patch
-Patch98:            0099-man-ip-link.8-minor-font-fix.patch
-Patch99:            0100-man-ip-link.8-Fix-and-improve-synopsis.patch
-Patch100:           0101-man-ip-neighbour-Fix-for-missing-NUD_STATE-descripti.patch
-Patch101:           0102-man-ip-netns.8-Clarify-synopsis-a-bit.patch
-Patch102:           0103-man-ip-ntable.8-Review-synopsis-section.patch
-Patch103:           0104-man-ip-rule.8-Review-synopsis-section.patch
-Patch104:           0105-man-ip-token.8-Review-synopsis-section.patch
-Patch105:           0106-add-vti-vti6-tunnel-modes-to-ip-tunnel-manual-page.patch
-Patch106:           0107-man-ip-tunnel.8-Document-missing-6rd-action.patch
-Patch107:           0108-man-ip-xfrm.8-Document-missing-parameters.patch
-Patch108:           0109-man-ip-add-h-uman-readable-option.patch
-Patch109:           0110-man-ip.8-Add-missing-flags-and-token-subcommand-desc.patch
-Patch110:           0111-man-ip-l2tp.8-Fix-BNF-syntax.patch
-Patch111:           0112-fix-spelling-of-Kuznetsov.patch
-Patch112:           0113-man-Spelling-fixes.patch
-Patch113:           0114-man-tc-htb-Fix-HRB-HTB-typo.patch
-Patch114:           0115-TBF-man-page-fix-tbf-is-not-classless.patch
-Patch115:           0116-man8-scrub-trailing-whitespace.patch
-Patch116:           0117-man-ip-.8-drop-any-reference-to-generic-ip-options.patch
-Patch117:           0118-fix-indentation-of-ip-neighbour-man-page.patch
-Patch118:           0119-man-ip-neighbour.8-Document-all-known-nud-states.patch
-Patch119:           0120-libnetlink-Double-the-dump-buffer-size.patch
-Patch120:           0121-man-ip-link-Beef-up-VXLAN-csum-options-a-bit.patch
-Patch121:           0122-fix-print_ipt-segfault-if-more-then-one-filter-with-.patch
-Patch122:           0123-man-rtpr-add-minimal-manpage.patch
-Patch123:           0124-tc-introduce-simple-action.patch
-Patch124:           0125-simple-print-newline.patch
-Patch125:           0126-tc-minor-spelling-fixes.patch
-Patch126:           0127-whitespace-cleanup.patch
-Patch127:           0128-tc-fix-compilation-warning-on-32bits-arch.patch
-Patch128:           0129-man-Add-a-man-page-for-the-csum-action.patch
-Patch129:           0130-man-Add-a-man-page-for-the-mirred-action.patch
-Patch130:           0131-man-Add-a-man-page-for-the-nat-action.patch
-Patch131:           0132-man-Add-a-man-page-for-the-pedit-action.patch
-Patch132:           0133-man-Add-a-man-page-for-the-police-action.patch
-Patch133:           0134-man-Add-a-man-page-for-the-simple-action.patch
-Patch134:           0135-man-Add-a-man-page-for-the-skbedit-action.patch
-Patch135:           0136-man-Add-a-man-page-for-the-xt-action.patch
-Patch136:           0137-man-tc-u32-Minor-syntax-fix.patch
-Patch137:           0138-tc-pedit-document-branch-control-in-help-output.patch
-Patch138:           0139-tc-connmark-pedit-Rename-BRANCH-to-CONTROL.patch
-Patch139:           0140-man-tc-csum.8-Add-an-example.patch
-Patch140:           0141-man-tc-mirred.8-Reword-man-page-a-bit-add-generic-mi.patch
-Patch141:           0142-man-tc-police.8-Emphasize-on-the-two-rate-control-me.patch
-Patch142:           0143-man-tc-skbedit.8-Elaborate-a-bit-on-TX-queues.patch
-Patch143:           0144-man-ship-action-man-pages.patch
-Patch144:           0145-doc-Add-my-article-about-tc-filters-and-actions.patch
-Patch145:           0146-doc-tc-filters.tex-Drop-overly-subjective-paragraphs.patch
-Patch146:           0147-ss-Fix-wrong-filter-behaviour.patch
-Patch147:           0148-ss-Drop-silly-assignment.patch
-Patch148:           0149-ss-Fix-accidental-state-filter-override.patch
-Patch149:           0150-ip-enable-configuring-multicast-group-autojoin.patch
-Patch150:           0151-man-ip-ip-link-Fix-ip-option-location.patch
-Patch151:           0152-ip-link-Allow-to-filter-devices-by-master-dev.patch
-Patch152:           0153-ip-link-Show-devices-by-type.patch
-Patch153:           0154-man-ip-link-Small-example-of-ip-link-show-master.patch
-Patch154:           0155-ipaddress-Allow-listing-addresses-by-type.patch
-Patch155:           0156-add-new-IFLA_VF_TRUST-netlink-attribute.patch
-Patch156:           0157-iplink-Support-VF-Trust.patch
-Patch157:           0158-ip-link-Support-printing-VF-trust-setting.patch
-Patch158:           0159-man-ip-link.8-Fix-ip-link-delete-description.patch
-Patch159:           0160-man-ip-address-ip-link-Document-type-quirk.patch
-Patch160:           0161-iproute2-GENEVE-support.patch
-Patch161:           0162-iproute2-update-ip-link.8-for-geneve-tunnels.patch
-Patch162:           0163-iplink_geneve-add-ttl-configuration-at-link-creation.patch
-Patch163:           0164-iplink_geneve-add-tos-configuration-at-link-creation.patch
-Patch164:           0165-geneve-add-support-for-IPv6-link-partners.patch
-Patch165:           0166-geneve-add-support-for-lwt-tunnel-creation-and-dst-p.patch
-Patch166:           0167-geneve-Add-support-for-configuring-UDP-checksums.patch
-Patch167:           0168-geneve-add-support-to-set-flow-label.patch
-Patch168:           0169-geneve-fix-IPv6-remote-address-reporting.patch
-Patch169:           0170-iproute2-utils-change-hexstring_n2a-and-hexstring_a2.patch
-Patch170:           0171-iproute2-arpd-use-ll_addr_a2n-and-ll_addr_n2a.patch
-Patch171:           0172-lib-ll_addr-improve-ll_addr_n2a-a-bit.patch
-Patch172:           0173-utils-make-hexstring_a2n-provide-the-number-of-hex-d.patch
-Patch173:           0174-utils-add-get_be-16-32-64-use-them-where-possible.patch
-Patch174:           0175-utils-provide-get_hex-to-read-a-hex-digit-from-a-cha.patch
-Patch175:           0176-ip-add-MACsec-support.patch
-Patch176:           0177-utils-fix-hex-digits-parsing-in-hexstring_a2n.patch
-Patch177:           0178-RH-INTERNAL-update-kernel-headers-to-v4.6.0.patch
-Patch178:           0179-add-if_macsec-header.patch
-Patch179:           0180-configure-Add-check-for-the-doc-tools.patch
-Patch180:           0181-configure-Check-for-libmnl.patch
-Patch181:           0182-configure-cleanup.patch
-Patch182:           0183-include-add-linked-list-implementation-from-kernel.patch
-Patch183:           0184-add-devlink-tool.patch
-Patch184:           0185-devlink-ignore-build-result.patch
-Patch185:           0186-devlink-fix-devlink-port-help-message.patch
-Patch186:           0187-list-add-list_for_each_entry_reverse-macro.patch
-Patch187:           0188-list-add-list_add_tail-helper.patch
-Patch188:           0189-devlink-introduce-pr_out_port_handle-helper.patch
-Patch189:           0190-devlink-introduce-helper-to-print-out-nice-names-ifn.patch
-Patch190:           0191-devlink-split-dl_argv_parse_put-to-parse-and-put-par.patch
-Patch191:           0192-devlink-introduce-dump-filtering-function.patch
-Patch192:           0193-devlink-allow-to-parse-both-devlink-and-port-handle-.patch
-Patch193:           0194-devlink-implement-shared-buffer-support.patch
-Patch194:           0195-devlink-implement-shared-buffer-occupancy-control.patch
-Patch195:           0196-devlink-add-manpage-for-shared-buffer.patch
-Patch196:           0197-ip-route-restore-route-entries-in-correct-order.patch
-Patch197:           0198-iproute-constify-rtattr_cmp.patch
-Patch198:           0199-ip-link-Add-group-in-usage-for-ip-link-delete.patch
-Patch199:           0200-iplink-List-valid-type-argument-in-ip-link-help-text.patch
-Patch200:           0201-iplink-bond_slave-Add-missing-help-functions.patch
-Patch201:           0202-man-ip-link-Add-deleting-links-by-group.patch
-Patch202:           0203-man-ip-link-Add-short-description-about-group.patch
-Patch203:           0204-man-ip-link-Remove-extra-GROUP-explanation.patch
-Patch204:           0205-ip-link.8-Extend-type-list-in-synopsis.patch
-Patch205:           0206-ip-link.8-Place-ip-link-set-warning-more-prominently.patch
-Patch206:           0207-ip-link.8-Add-slave-type-option-descriptions.patch
-Patch207:           0208-ip-link-fix-unterminated-string-in-manpage.patch
-Patch208:           0209-vxlan-fix-help-and-man-text.patch
-Patch209:           0210-ip-link-fix-man-page-warnings.patch
-Patch210:           0211-ip-link.8-Fix-font-choices.patch
-Patch211:           0212-ip-address.8-Document-autojoin-flag.patch
-Patch212:           0213-route-allow-routes-to-be-configured-with-expire-valu.patch
-Patch213:           0214-ip-route-timeout-for-routes-has-to-be-set-in-seconds.patch
-Patch214:           0215-iproute2-ip-route.8.in-Add-expires-option-for-ip-rou.patch
-Patch215:           0216-ipneigh-List-all-nud-states-in-help-output.patch
-Patch216:           0217-Document-VF-link-state-control-in-the-ip-link-man-pa.patch
-Patch217:           0218-man-ip-link-Document-query_rss-option.patch
-Patch218:           0219-Add-support-to-configure-SR-IOV-VF-minimum-and-maxim.patch
-Patch219:           0220-ip-check-for-missing-dev-arg-when-doing-VF-rate.patch
-Patch220:           0221-ip-link-Remove-unnecessary-device-checking.patch
-Patch221:           0222-ip-link-Fix-crash-on-older-kernels-when-show-VF-dev.patch
-Patch222:           0223-iplink-Add-missing-variable-initialization.patch
-Patch223:           0224-iplink-Check-address-length-via-netlink.patch
-Patch224:           0225-Fix-MAC-address-length-check.patch
-Patch225:           0226-ip-add-paren-to-silence-warning.patch
-Patch226:           0227-doc-man-ip-rule-Remove-incorrect-statement-about-rul.patch
-Patch227:           0228-man-ip-link-ip-address-Drop-references-to-ipvlan.patch
-Patch228:           0229-man-ip-link-Drop-fou-and-gue-related-documentation.patch
-Patch229:           0230-Revert-ip-fix-exit-code-for-rule-failures.patch
-Patch230:           0231-Revert-ip-return-correct-exit-code-on-route-failure.patch
-Patch231:           0232-Revert-link-dump-filter.patch
-Patch232:           0233-Revert-ip-fix-exit-code-for-addrlabel.patch
-Patch233:           0234-Revert-fix-ip-force-batch-to-continue-on-errors.patch
-Patch234:           0235-Revert-Allow-specifying-bridge-port-STP-state-by-nam.patch
-Patch235:           0236-man-macsec-fix-macsec-related-typos.patch
-Patch236:           0237-ip-link-address-add-macsec-item-to-TYPE-list.patch
-Patch237:           0238-macsec-cipher-and-icvlen-can-be-set-separately.patch
-Patch238:           0239-man-ip-link.8-Document-missing-geneve-options.patch
-Patch239:           0240-ip-link-add-missing-min-max-_tx_rate-to-help-text.patch
-Patch240:           0241-ip-route-restore_handler-should-check-tb-RTA_PREFSRC.patch
+Patch0:             0001-misc-ss-tcp-cwnd-should-be-unsigned.patch
+Patch1:             0002-macsec-fix-input-of-port-improve-documentation-of-ad.patch
+Patch2:             0003-macsec-fix-byte-ordering-on-input-display-of-sci.patch
+Patch3:             0004-update-inet_diag.h-header.patch
+Patch4:             0005-include-Add-linux-sctp.h.patch
+Patch5:             0006-ss-Add-support-for-SCTP-protocol.patch
+Patch6:             0007-remove-unnecessary-extern.patch
+Patch7:             0008-utils-add-missing-return-value.patch
+Patch8:             0009-libnetlink-introduce-rta_nest-and-u8-u16-u64-helpers.patch
+Patch14:            0015-ip-route-Prevent-some-double-spaces-in-output.patch
+Patch15:            0016-ipaddress-Simplify-vf_info-parsing.patch
+Patch16:            0017-ipaddress-Print-IFLA_VF_QUERY_RSS_EN-setting.patch
+Patch17:            0018-ip-vfinfo-remove-code-duplication-for-IFLA_VF_RSS_QU.patch
+Patch18:            0019-macsec-fix-input-range-of-icvlen-parameter.patch
+Patch19:            0020-iplink-bridge_slave-add-support-for-IFLA_BRPORT_MULT.patch
+Patch20:            0021-iplink-bridge_slave-add-support-for-IFLA_BRPORT_FAST.patch
+Patch21:            0022-man-ip-link-Remove-bits-about-proxy_arp-and-proxy_ar.patch
+Patch22:            0023-iplink-add-missing-link-type.patch
+Patch23:            0024-Revert-man-ip-link-Remove-bits-about-proxy_arp-and-p.patch
+Patch24:            0025-iplink-bridge_slave-add-support-for-IFLA_BRPORT_PROX.patch
+Patch25:            0026-iplink-bridge_slave-add-support-for-IFLA_BRPORT_PROX.patch
+Patch26:            0027-bridge-fix-reporting-of-IPv6-addresses.patch
+Patch27:            0028-iproute2-ipa-show-port-id.patch
+Patch28:            0029-bridge-Add-learning-and-flood-support.patch
+Patch29:            0030-bridge-Make-filter_index-match-in-signedness.patch
+Patch30:            0031-link-dump-filter.patch
+Patch31:            0032-iproute2-bridge-bring-to-above-par-with-brctl-show-m.patch
+Patch32:            0033-bridge-fdb-fix-statistics-output-spacing.patch
+Patch33:            0034-bridge-fdb-add-flag-indication-for-FDB-entry-synced-.patch
+Patch34:            0035-bridge-link-add-option-self.patch
+Patch35:            0036-bridge-link-add-learning_sync-policy-flag.patch
+Patch36:            0037-iproute2-bridge-support-vlan-range-adds.patch
+Patch37:            0038-iproute2-bridge-vlan-show-new-option-to-print-ranges.patch
+Patch38:            0039-Allow-specifying-bridge-port-STP-state-by-name-rathe.patch
+Patch39:            0040-bridge-link-add-support-to-specify-master.patch
+Patch40:            0041-fix-ip-force-batch-to-continue-on-errors.patch
+Patch41:            0042-route-label-externally-offloaded-routes.patch
+Patch42:            0043-iproute2-unify-naming-for-entries-offloaded-to-hardw.patch
+Patch43:            0044-ip-return-correct-exit-code-on-route-failure.patch
+Patch44:            0045-iproute2-ipa-show-switch-id.patch
+Patch45:            0046-ip-fix-all-the-checkpatch-warnings.patch
+Patch46:            0047-bridge-mdb-add-support-for-router-add-del-notificati.patch
+Patch47:            0048-ip-link-proto_down-config-and-display.patch
+Patch48:            0049-bridge-mdb-add-support-for-vlans.patch
+Patch49:            0050-bridge-mdb-add-deleted-when-monitoring-delmdb-event.patch
+Patch50:            0051-iplink-add-support-for-IFLA_BR_VLAN_FILTERING-attrib.patch
+Patch51:            0052-iplink-Add-support-for-IFLA_BR_VLAN_PROTOCOL-attribu.patch
+Patch52:            0053-bridge-add-batch-command-support.patch
+Patch53:            0054-ip-bridge-document-timestamp-option.patch
+Patch54:            0055-bridge-add-calls-to-fflush-in-fdb-and-mdb-print-func.patch
+Patch55:            0056-bridge-fdb-minor-syntax-fix-in-help-text.patch
+Patch56:            0057-bridge.8-document-fdb-replace-command.patch
+Patch57:            0058-bridge.8-minor-formatting-cleanup.patch
+Patch58:            0059-bridge-support-for-static-fdb-entries.patch
+Patch59:            0060-iplink-bridge-export-bridge_id-and-designated_root.patch
+Patch60:            0061-iplink-bridge-export-root_-port-path_cost-topology_c.patch
+Patch61:            0062-iplink-bridge-export-read-only-timers.patch
+Patch62:            0063-iplink-bridge-add-support-for-IFLA_BR_GROUP_FWD_MASK.patch
+Patch63:            0064-iplink-bridge-add-support-for-IFLA_BR_GROUP_ADDR.patch
+Patch64:            0065-iplink-bridge-add-support-for-IFLA_BR_VLAN_DEFAULT_P.patch
+Patch65:            0066-iplink-bridge-add-support-for-IFLA_BR_MCAST_ROUTER.patch
+Patch66:            0067-iplink-bridge-add-support-for-IFLA_BR_MCAST_SNOOPING.patch
+Patch67:            0068-iplink-bridge-add-support-for-IFLA_BR_MCAST_QUERY_US.patch
+Patch68:            0069-iplink-bridge-add-support-for-IFLA_BR_MCAST_QUERIER.patch
+Patch69:            0070-iplink-bridge-add-support-for-IFLA_BR_MCAST_HASH_ELA.patch
+Patch70:            0071-iplink-bridge-add-support-for-IFLA_BR_MCAST_HASH_MAX.patch
+Patch71:            0072-iplink-bridge-add-support-for-IFLA_BR_MCAST_LAST_MEM.patch
+Patch72:            0073-iplink-bridge-add-support-for-IFLA_BR_MCAST_STARTUP_.patch
+Patch73:            0074-iplink-bridge-add-support-for-IFLA_BR_MCAST_LAST_MEM.patch
+Patch74:            0075-iplink-bridge-add-support-for-IFLA_BR_MCAST_MEMBERSH.patch
+Patch75:            0076-iplink-bridge-add-support-for-IFLA_BR_MCAST_QUERIER_.patch
+Patch76:            0077-iplink-bridge-add-support-for-IFLA_BR_MCAST_QUERY_IN.patch
+Patch77:            0078-iplink-bridge-add-support-for-IFLA_BR_MCAST_QUERY_RE.patch
+Patch78:            0079-iplink-bridge-add-support-for-IFLA_BR_MCAST_STARTUP_.patch
+Patch79:            0080-iplink-bridge_slave-export-read-only-values.patch
+Patch80:            0081-bridge-add-support-for-dynamic-fdb-entries.patch
+Patch81:            0082-iplink-bridge-remove-unnecessary-returns.patch
+Patch82:            0083-bridge-mdb-add-user-space-support-for-extended-attri.patch
+Patch83:            0084-bridge-mdb-add-support-for-offloaded-mdb-entries.patch
+Patch84:            0085-bridge-mdb-add-support-for-extended-router-port-info.patch
+Patch85:            0086-bridge-code-cleanup.patch
+Patch86:            0087-bridge-fdb-add-support-to-filter-by-vlan-id.patch
+Patch87:            0088-bridge-mdb-add-support-to-filter-by-vlan-id.patch
+Patch88:            0089-bridge-vlan-add-support-to-filter-by-vlan-id.patch
+Patch89:            0090-bridge-vlan-fix-a-few-fdb-typos-in-vlan-doc.patch
+Patch90:            0091-bridge-man-fix-brige-typo.patch
+Patch91:            0092-bridge-man-fix-BPUD-typo.patch
+Patch92:            0093-bridge-man-fix-STP-LISTENING-description.patch
+Patch93:            0094-RH-INTERNAL-Update-kernel-headers-to-v4.10.0.patch
+Patch94:            0095-bridge-add-support-for-the-multicast-flood-flag.patch
+Patch95:            0096-change-of-rtnetlink-to-use-RTN_F_OFFLOAD.patch
+Patch96:            0097-ip-make-resolve-addr-to-print-names-rather-than-addr.patch
+Patch97:            0098-tc-add-support-for-Flower-classifier.patch
+Patch98:            0099-tc-improve-filter-help-texts-a-bit.patch
+Patch99:            0100-tc-add-a-man-page-for-flower-filter.patch
+Patch100:           0101-tc-ship-filter-man-pages-and-refer-to-them-in-tc.8.patch
+Patch101:           0102-ip6tunnel-print-local-remote-addresses-like-iptunnel.patch
+Patch102:           0103-tc-flower-no-need-to-specify-the-ethertype.patch
+Patch103:           0104-make-format_host-non-reentrant-by-default.patch
+Patch104:           0105-utils-make-rt_addr_n2a-non-reentrant-by-default.patch
+Patch105:           0106-lib-utils-introduce-rt_addr_n2a_rta.patch
+Patch106:           0107-utils-add-get_be-16-32-64-use-them-where-possible.patch
+Patch107:           0108-tc-flower-Add-skip_-hw-sw-support.patch
+Patch108:           0109-tc-flower-Introduce-vlan-support.patch
+Patch109:           0110-tc-flower-checkpatch-cleanups.patch
+Patch110:           0111-tc-flower-Fix-usage-message.patch
+Patch111:           0112-tc-flower-Support-matching-on-SCTP-ports.patch
+Patch112:           0113-libnetlink-Introduce-rta_getattr_be.patch
+Patch113:           0114-tc-cls_flower-Classify-packet-in-ip-tunnels.patch
+Patch114:           0115-tc-flower-remove-references-to-eth_type-in-manpage.patch
+Patch115:           0116-tc-flower-document-SCTP-ip_proto.patch
+Patch116:           0117-tc-flower-correct-name-of-ip_proto-parameter-to-flow.patch
+Patch117:           0118-tc-flower-make-use-of-flower_port_attr_type-safe-and.patch
+Patch118:           0119-tc-flower-introduce-enum-flower_endpoint.patch
+Patch119:           0120-tc-flower-support-matching-on-ICMP-type-and-code.patch
+Patch120:           0121-tc-cls_flower-Add-dest-UDP-port-to-tunnel-params.patch
+Patch121:           0122-tc-flower-Fix-typo-and-style-in-flower-man-page.patch
+Patch122:           0123-tc-flower-document-that-_ip-parameters-take-a-PREFIX.patch
+Patch123:           0124-tc-flower-Allow-_mac-options-to-accept-a-mask.patch
+Patch124:           0125-tc-cls_flower-Add-to-the-usage-encapsulation-dest-UD.patch
+Patch125:           0126-tc-flower-support-matching-flags.patch
+Patch126:           0127-tc-flower-Update-dest-UDP-port-documentation.patch
+Patch127:           0128-tc-flower-Fix-flower-output-for-src-and-dst-ports.patch
+Patch128:           0129-tc-flower-Add-missing-err-check-when-parsing-flower-.patch
+Patch129:           0130-tc-flower-Fix-incorrect-error-msg-about-eth-type.patch
+Patch130:           0131-kernel-headers-update.patch
+Patch131:           0132-tc-flower-Support-matching-ARP.patch
+Patch132:           0133-tc-flower-Refactor-matching-flags-to-be-more-user-fr.patch
+Patch133:           0134-f_flower-don-t-set-TCA_FLOWER_KEY_ETH_TYPE-for-proto.patch
+Patch134:           0135-tc-flower-use-correct-type-when-calling-flower_icmp_.patch
+Patch135:           0136-tc-flower-Update-documentation-to-indicate-ARP-takes.patch
+Patch136:           0137-tc-flower-provide-generic-masked-u8-parser-helper.patch
+Patch137:           0138-tc-flower-provide-generic-masked-u8-print-helper.patch
+Patch138:           0139-tc-flower-support-masked-ICMP-code-and-type-match.patch
+Patch139:           0140-tc-flower-Fix-parsing-ip-address.patch
+Patch140:           0141-libgenl-introduce-genl_init_handle.patch
+Patch141:           0142-macsec-show-usage-even-if-the-module-is-not-availabl.patch
+Patch142:           0143-tc-don-t-accept-qdisc-handle-greater-than-ffff.patch
+Patch143:           0144-ip-address-Support-filtering-by-slave-type-too.patch
+Patch144:           0145-man-ss.8-Add-missing-protocols-to-description-of-A.patch
+Patch145:           0146-xfrm-add-support-of-ESN-and-anti-replay-window.patch
+Patch146:           0147-man-update-doc-after-support-of-ESN-and-anti-replay-.patch
+Patch147:           0148-tc-m_xt-Prevent-segfault-with-standard-targets.patch
+Patch148:           0149-tc-m_xt-Fix-segfault-when-adding-multiple-actions-at.patch
+Patch149:           0150-tc-m_xt-Fix-indenting.patch
+Patch150:           0151-tc-m_xt-Get-rid-of-one-indentation-level-in-parse_ip.patch
+Patch151:           0152-tc-m_xt-Drop-unused-variable-fw-in-parse_ipt.patch
+Patch152:           0153-tc-m_xt-Get-rid-of-rargc-in-parse_ipt.patch
+Patch153:           0154-tc-m_xt-Get-rid-of-iargc-variable-in-parse_ipt.patch
+Patch154:           0155-tc-m_xt-Simplify-argc-adjusting-in-parse_ipt.patch
+Patch155:           0156-tc-m_xt-Introduce-get_xtables_target_opts.patch
+Patch156:           0157-m_xt-whitespace-cleanup.patch
+Patch157:           0158-tc-m_xt-Fix-segfault-with-iptables-1.6.0.patch
+Patch158:           0159-tc-m_xt-Drop-needless-parentheses-from-if-checks.patch
+Patch159:           0160-man-ip-link.8-document-bridge-options.patch
+Patch160:           0161-man-ip-link-Specify-min-max-values-for-bridge-slave-.patch
+Patch161:           0162-ip-route-Prevent-some-other-double-spaces-in-output.patch
+Patch163:           0164-tc-Add-support-for-the-matchall-traffic-classifier.patch
+Patch164:           0165-tc-man-Add-man-entry-for-the-matchall-classifier.patch
+Patch165:           0166-tc-add-missing-limits.h-header.patch
+Patch166:           0167-tc-man-matchall-Fix-example-indentation.patch
+Patch167:           0168-tc-matchall-Print-skip-flags-when-dumping-a-filter.patch
+Patch168:           0169-tc-clsact-add-clsact-frontend.patch
+Patch169:           0170-devlink-Add-e-switch-support.patch
+Patch170:           0171-devlink-whitespace-cleanup.patch
+Patch171:           0172-devlink-Convert-conditional-in-dl_argv_handle_port-t.patch
+Patch172:           0173-devlink-write-usage-help-messages-to-stderr.patch
+Patch173:           0174-devlink-Add-usage-help-for-eswitch-subcommand.patch
+Patch174:           0175-devlink-Call-dl_free-in-early-exit-case.patch
 License:            GPLv2+ and Public Domain
 BuildRequires:      bison
 BuildRequires:      flex
@@ -310,11 +238,6 @@ The libnetlink static library.
 %patch6 -p1
 %patch7 -p1
 %patch8 -p1
-%patch9 -p1
-%patch10 -p1
-%patch11 -p1
-%patch12 -p1
-%patch13 -p1
 %patch14 -p1
 %patch15 -p1
 %patch16 -p1
@@ -463,7 +386,6 @@ The libnetlink static library.
 %patch159 -p1
 %patch160 -p1
 %patch161 -p1
-%patch162 -p1
 %patch163 -p1
 %patch164 -p1
 %patch165 -p1
@@ -476,72 +398,6 @@ The libnetlink static library.
 %patch172 -p1
 %patch173 -p1
 %patch174 -p1
-%patch175 -p1
-%patch176 -p1
-%patch177 -p1
-%patch178 -p1
-%patch179 -p1
-%patch180 -p1
-%patch181 -p1
-%patch182 -p1
-%patch183 -p1
-%patch184 -p1
-%patch185 -p1
-%patch186 -p1
-%patch187 -p1
-%patch188 -p1
-%patch189 -p1
-%patch190 -p1
-%patch191 -p1
-%patch192 -p1
-%patch193 -p1
-%patch194 -p1
-%patch195 -p1
-%patch196 -p1
-%patch197 -p1
-%patch198 -p1
-%patch199 -p1
-%patch200 -p1
-%patch201 -p1
-%patch202 -p1
-%patch203 -p1
-%patch204 -p1
-%patch205 -p1
-%patch206 -p1
-%patch207 -p1
-%patch208 -p1
-%patch209 -p1
-%patch210 -p1
-%patch211 -p1
-%patch212 -p1
-%patch213 -p1
-%patch214 -p1
-%patch215 -p1
-%patch216 -p1
-%patch217 -p1
-%patch218 -p1
-%patch219 -p1
-%patch220 -p1
-%patch221 -p1
-%patch222 -p1
-%patch223 -p1
-%patch224 -p1
-%patch225 -p1
-%patch226 -p1
-%patch227 -p1
-%patch228 -p1
-%patch229 -p1
-%patch230 -p1
-%patch231 -p1
-%patch232 -p1
-%patch233 -p1
-%patch234 -p1
-%patch235 -p1
-%patch236 -p1
-%patch237 -p1
-%patch238 -p1
-%patch239 -p1
-%patch240 -p1
 sed -i 's/iproute-doc/%{name}-%{version}/' man/man8/lnstat.8
 
 %build
@@ -644,6 +500,211 @@ done
 %{_includedir}/libnetlink.h
 
 %changelog
+* Tue Jun 13 2017 Sabrina Dubroca <sdubroca@redhat.com> [3.10.0-87.el7]
+- devlink: Add e-switch support (Sabrina Dubroca) [1459772]
+- devlink: whitespace cleanup (Sabrina Dubroca) [1459772]
+- devlink: Convert conditional in dl_argv_handle_port() to switch() (Sabrina Dubroca) [1459772]
+- devlink: write usage help messages to stderr (Sabrina Dubroca) [1459772]
+- devlink: Add usage help for eswitch subcommand (Sabrina Dubroca) [1459772]
+- devlink: Call dl_free in early exit case (Sabrina Dubroca) [1459772]
+
+* Mon Jun 12 2017 Eric Garver <egarver@redhat.com> [3.10.0-86.el7]
+- Revert "ip-route man: add usage and description for lwtunnel encap attributes" (Eric Garver) [1459975]
+- Revert "lwtunnel: implement support for ip6 encap" (Eric Garver) [1459975]
+- Revert "lwtunnel: fix argument parsing" (Eric Garver) [1459975]
+- Revert "lwtunnel: Add encapsulation support to ip route" (Eric Garver) [1459975]
+
+* Mon Jun 12 2017 Eric Garver <egarver@redhat.com> [3.10.0-85.el7]
+- Revert "vxlan: Add support for remote checksum offload" (Eric Garver) [1459975]
+
+* Wed May 31 2017 Ivan Vecera <ivecera@redhat.com> [3.10.0-84.el7]
+- tc: Add support for the matchall traffic classifier. (Ivan Vecera) [1435624]
+- tc: man: Add man entry for the matchall classifier. (Ivan Vecera) [1435624]
+- tc: add missing limits.h header (Ivan Vecera) [1435624]
+- tc: man: matchall: Fix example indentation (Ivan Vecera) [1435624]
+- tc: matchall: Print skip flags when dumping a filter (Ivan Vecera) [1435624]
+- tc, clsact: add clsact frontend (Ivan Vecera) [1435624]
+
+* Thu May 18 2017 Phil Sutter <psutter@redhat.com> [3.10.0-83.el7]
+- vxlan: Add support for remote checksum offload (Phil Sutter) [1446363]
+
+* Thu Apr 20 2017 Phil Sutter <psutter@redhat.com> [3.10.0-82.el7]
+- ip-route: Prevent some other double spaces in output (Phil Sutter) [1374446]
+
+* Wed Apr 05 2017 Phil Sutter <psutter@redhat.com> [3.10.0-81.el7]
+- man: ip-link: Specify min/max values for bridge slave priority and cost (Phil Sutter) [1374360]
+- man: ip-link.8: document bridge options (Phil Sutter) [1373869]
+
+* Tue Apr 04 2017 Phil Sutter <psutter@redhat.com> [3.10.0-80.el7]
+- tc: m_xt: Drop needless parentheses from #if checks (Phil Sutter) [1326726]
+- tc: m_xt: Fix segfault with iptables-1.6.0 (Phil Sutter) [1326726]
+- m_xt: whitespace cleanup (Phil Sutter) [1326726]
+- tc: m_xt: Introduce get_xtables_target_opts() (Phil Sutter) [1326726]
+- tc: m_xt: Simplify argc adjusting in parse_ipt() (Phil Sutter) [1326726]
+- tc: m_xt: Get rid of iargc variable in parse_ipt() (Phil Sutter) [1326726]
+- tc: m_xt: Get rid of rargc in parse_ipt() (Phil Sutter) [1326726]
+- tc: m_xt: Drop unused variable fw in parse_ipt() (Phil Sutter) [1326726]
+- tc: m_xt: Get rid of one indentation level in parse_ipt() (Phil Sutter) [1326726]
+- tc: m_xt: Fix indenting (Phil Sutter) [1326726]
+- tc: m_xt: Fix segfault when adding multiple actions at once (Phil Sutter) [1326726]
+- tc: m_xt: Prevent segfault with standard targets (Phil Sutter) [1326726]
+- man: update doc after support of ESN and anti-replay window (Phil Sutter) [1425059]
+- xfrm: add support of ESN and anti-replay window (Phil Sutter) [1425059]
+
+* Fri Mar 17 2017 Phil Sutter <psutter@redhat.com> [3.10.0-79.el7]
+- man: ss.8: Add missing protocols to description of -A (Phil Sutter) [1063934]
+
+* Fri Mar 17 2017 Phil Sutter <psutter@redhat.com> [3.10.0-78.el7]
+- ip-address: Support filtering by slave type, too (Phil Sutter) [1375434]
+- tc: don't accept qdisc 'handle' greater than ffff (Davide Caratti) [1375393]
+- macsec: show usage even if the module is not available (Timothy Redaelli) [1367071]
+- libgenl: introduce genl_init_handle (Timothy Redaelli) [1367071]
+- tc: flower: Fix parsing ip address (Phil Sutter) [1422629]
+- tc: flower: support masked ICMP code and type match (Phil Sutter) [1422629]
+- tc: flower: provide generic masked u8 print helper (Phil Sutter) [1422629]
+- tc: flower: provide generic masked u8 parser helper (Phil Sutter) [1422629]
+- tc: flower: Update documentation to indicate ARP takes IPv4 prefixes (Phil Sutter) [1422629]
+- tc: flower: use correct type when calling flower_icmp_attr_type (Phil Sutter) [1422629]
+- f_flower: don't set TCA_FLOWER_KEY_ETH_TYPE for "protocol all" (Phil Sutter) [1422629]
+- tc: flower: Refactor matching flags to be more user friendly (Phil Sutter) [1422629]
+- tc: flower: Support matching ARP (Phil Sutter) [1422629]
+- kernel headers update (Phil Sutter) [1422629]
+- tc: flower: Fix incorrect error msg about eth type (Phil Sutter) [1422629]
+- tc: flower: Add missing err check when parsing flower options (Phil Sutter) [1422629]
+- tc: flower: Fix flower output for src and dst ports (Phil Sutter) [1422629]
+- tc: flower: Update dest UDP port documentation (Phil Sutter) [1422629]
+- tc: flower: support matching flags (Phil Sutter) [1422629]
+- tc/cls_flower: Add to the usage encapsulation dest UDP port (Phil Sutter) [1422629]
+- tc: flower: Allow *_mac options to accept a mask (Phil Sutter) [1422629]
+- tc: flower: document that *_ip parameters take a PREFIX as an argument. (Phil Sutter) [1422629]
+- tc: flower: Fix typo and style in flower man page (Phil Sutter) [1422629]
+- tc/cls_flower: Add dest UDP port to tunnel params (Phil Sutter) [1422629]
+- tc: flower: support matching on ICMP type and code (Phil Sutter) [1422629]
+- tc: flower: introduce enum flower_endpoint (Phil Sutter) [1422629]
+- tc: flower: make use of flower_port_attr_type() safe and silent (Phil Sutter) [1422629]
+- tc: flower: correct name of ip_proto parameter to flower_parse_port() (Phil Sutter) [1422629]
+- tc: flower: document SCTP ip_proto (Phil Sutter) [1422629]
+- tc: flower: remove references to eth_type in manpage (Phil Sutter) [1422629]
+- tc/cls_flower: Classify packet in ip tunnels (Phil Sutter) [1422629]
+- libnetlink: Introduce rta_getattr_be*() (Phil Sutter) [1422629]
+- tc: flower: Support matching on SCTP ports (Phil Sutter) [1422629]
+- tc: flower: Fix usage message (Phil Sutter) [1422629]
+- tc: flower checkpatch cleanups (Phil Sutter) [1422629]
+- tc: flower: Introduce vlan support (Phil Sutter) [1422629]
+- tc: flower: Add skip_{hw|sw} support (Phil Sutter) [1422629]
+- utils: add get_be{16, 32, 64}, use them where possible (Phil Sutter) [1422629]
+- lib/utils: introduce rt_addr_n2a_rta() (Phil Sutter) [1422629]
+- utils: make rt_addr_n2a() non-reentrant by default (Phil Sutter) [1422629]
+- make format_host non-reentrant by default (Phil Sutter) [1422629]
+- tc: flower no need to specify the ethertype (Phil Sutter) [1422629]
+- ip6tunnel: print local/remote addresses like iptunnel does (Phil Sutter) [1422629]
+- tc: ship filter man pages and refer to them in tc.8 (Phil Sutter) [1422629]
+- tc: add a man page for flower filter (Phil Sutter) [1422629]
+- tc: improve filter help texts a bit (Phil Sutter) [1422629]
+- tc: add support for Flower classifier (Phil Sutter) [1422629]
+- ip: make -resolve addr to print names rather than addresses (Phil Sutter) [1422629]
+
+* Tue Feb 28 2017 Phil Sutter <psutter@redhat.com> [3.10.0-77.el7]
+- change of rtnetlink to use RTN_F_OFFLOAD (Phil Sutter) [1417289]
+- bridge: add support for the multicast flood flag (Phil Sutter) [1417289]
+- RH-INTERNAL: Update kernel headers to v4.10.0 (Phil Sutter) [1417289]
+- bridge: man: fix STP LISTENING description (Phil Sutter) [1417289]
+- bridge: man: fix BPUD typo (Phil Sutter) [1417289]
+- bridge: man: fix "brige" typo (Phil Sutter) [1417289]
+- bridge: vlan: fix a few "fdb" typos in vlan doc (Phil Sutter) [1417289]
+- bridge: vlan: add support to filter by vlan id (Phil Sutter) [1417289]
+- bridge: mdb: add support to filter by vlan id (Phil Sutter) [1417289]
+- bridge: fdb: add support to filter by vlan id (Phil Sutter) [1417289]
+- bridge: code cleanup (Phil Sutter) [1417289]
+- bridge: mdb: add support for extended router port information (Phil Sutter) [1417289]
+- bridge: mdb: add support for offloaded mdb entries (Phil Sutter) [1417289]
+- bridge: mdb: add user-space support for extended attributes (Phil Sutter) [1417289]
+- iplink: bridge: remove unnecessary returns (Phil Sutter) [1417289]
+- bridge: add support for dynamic fdb entries (Phil Sutter) [1417289]
+- iplink: bridge_slave: export read-only values (Phil Sutter) [1417289]
+- iplink: bridge: add support for IFLA_BR_MCAST_STARTUP_QUERY_INTVL (Phil Sutter) [1417289]
+- iplink: bridge: add support for IFLA_BR_MCAST_QUERY_RESPONSE_INTVL (Phil Sutter) [1417289]
+- iplink: bridge: add support for IFLA_BR_MCAST_QUERY_INTVL (Phil Sutter) [1417289]
+- iplink: bridge: add support for IFLA_BR_MCAST_QUERIER_INTVL (Phil Sutter) [1417289]
+- iplink: bridge: add support for IFLA_BR_MCAST_MEMBERSHIP_INTVL (Phil Sutter) [1417289]
+- iplink: bridge: add support for IFLA_BR_MCAST_LAST_MEMBER_INTVL (Phil Sutter) [1417289]
+- iplink: bridge: add support for IFLA_BR_MCAST_STARTUP_QUERY_CNT (Phil Sutter) [1417289]
+- iplink: bridge: add support for IFLA_BR_MCAST_LAST_MEMBER_CNT (Phil Sutter) [1417289]
+- iplink: bridge: add support for IFLA_BR_MCAST_HASH_MAX (Phil Sutter) [1417289]
+- iplink: bridge: add support for IFLA_BR_MCAST_HASH_ELASTICITY (Phil Sutter) [1417289]
+- iplink: bridge: add support for IFLA_BR_MCAST_QUERIER (Phil Sutter) [1417289]
+- iplink: bridge: add support for IFLA_BR_MCAST_QUERY_USE_IFADDR (Phil Sutter) [1417289]
+- iplink: bridge: add support for IFLA_BR_MCAST_SNOOPING (Phil Sutter) [1417289]
+- iplink: bridge: add support for IFLA_BR_MCAST_ROUTER (Phil Sutter) [1417289]
+- iplink: bridge: add support for IFLA_BR_VLAN_DEFAULT_PVID (Phil Sutter) [1417289]
+- iplink: bridge: add support for IFLA_BR_GROUP_ADDR (Phil Sutter) [1417289]
+- iplink: bridge: add support for IFLA_BR_GROUP_FWD_MASK (Phil Sutter) [1417289]
+- iplink: bridge: export read-only timers (Phil Sutter) [1417289]
+- iplink: bridge: export root_(port|path_cost), topology_change and change_detected (Phil Sutter) [1417289]
+- iplink: bridge: export bridge_id and designated_root (Phil Sutter) [1417289]
+- bridge: support for static fdb entries (Phil Sutter) [1417289]
+- bridge.8: minor formatting cleanup (Phil Sutter) [1417289]
+- bridge.8: document fdb replace command (Phil Sutter) [1417289]
+- bridge: fdb: minor syntax fix in help text (Phil Sutter) [1417289]
+- bridge: add calls to fflush in fdb and mdb print functions (Phil Sutter) [1417289]
+- ip, bridge: document -timestamp option (Phil Sutter) [1417289]
+- bridge: add batch command support (Phil Sutter) [1417289]
+- iplink: Add support for IFLA_BR_VLAN_PROTOCOL attribute (Phil Sutter) [1417289]
+- iplink: add support for IFLA_BR_VLAN_FILTERING attribute (Phil Sutter) [1417289]
+- bridge: mdb: add deleted when monitoring delmdb event (Phil Sutter) [1417289]
+- bridge: mdb: add support for vlans (Phil Sutter) [1417289]
+- ip link: proto_down config and display. (Phil Sutter) [1417289]
+- bridge: mdb: add support for router add/del notifications monitoring (Phil Sutter) [1417289]
+- ip: fix all the checkpatch warnings (Phil Sutter) [1417289]
+- iproute2: ipa: show switch id (Phil Sutter) [1417289]
+- ip: return correct exit code on route failure (Phil Sutter) [1417289]
+- iproute2: unify naming for entries offloaded to hardware (Phil Sutter) [1417289]
+- route: label externally offloaded routes (Phil Sutter) [1417289]
+- fix ip -force -batch to continue on errors (Phil Sutter) [1417289]
+- bridge link: add support to specify master (Phil Sutter) [1417289]
+- Allow specifying bridge port STP state by name rather than number. (Phil Sutter) [1417289]
+- iproute2: bridge vlan show new option to print ranges (Phil Sutter) [1417289]
+- iproute2: bridge: support vlan range adds (Phil Sutter) [1417289]
+- bridge/link: add learning_sync policy flag (Phil Sutter) [1417289]
+- bridge link: add option 'self' (Phil Sutter) [1417289]
+- bridge/fdb: add flag/indication for FDB entry synced from offload device (Phil Sutter) [1417289]
+- bridge/fdb: fix statistics output spacing (Phil Sutter) [1417289]
+- iproute2 bridge: bring to above par with brctl show macs (Phil Sutter) [1417289]
+- link dump filter (Phil Sutter) [1417289]
+- bridge: Make filter_index match in signedness (Phil Sutter) [1417289]
+- bridge: Add learning and flood support (Phil Sutter) [1417289]
+- iproute2: ipa: show port id (Phil Sutter) [1417289]
+- bridge: fix reporting of IPv6 addresses (Phil Sutter) [1417289]
+- iplink: bridge_slave: add support for IFLA_BRPORT_PROXYARP_WIFI (Phil Sutter) [1374360]
+- iplink: bridge_slave: add support for IFLA_BRPORT_PROXYARP (Phil Sutter) [1374360]
+- Revert "man: ip-link: Remove bits about proxy_arp and proxy_arp_wifi" (Phil Sutter) [1374360]
+
+* Tue Feb 21 2017 Phil Sutter <psutter@redhat.com> [3.10.0-76.el7]
+- iplink: add missing link type (Phil Sutter) [1374493]
+- man: ip-link: Remove bits about proxy_arp and proxy_arp_wifi (Phil Sutter) [1374360]
+- iplink: bridge_slave: add support for IFLA_BRPORT_FAST_LEAVE (Phil Sutter) [1374360]
+- iplink: bridge_slave: add support for IFLA_BRPORT_MULTICAST_ROUTER (Phil Sutter) [1374360]
+- macsec: fix input range of 'icvlen' parameter (Phil Sutter) [1373121]
+
+* Tue Feb 21 2017 Phil Sutter <psutter@redhat.com> [3.10.0-75.el7]
+- ip: vfinfo: remove code duplication for IFLA_VF_RSS_QUERY_EN (Timothy Redaelli) [1264149]
+- ipaddress: Print IFLA_VF_QUERY_RSS_EN setting (Timothy Redaelli) [1264149]
+- ipaddress: Simplify vf_info parsing (Timothy Redaelli) [1264149]
+- ip-route: Prevent some double spaces in output (Timothy Redaelli) [1374446]
+- ip-route man: add usage and description for lwtunnel encap attributes (Phil Sutter) [1329730]
+- lwtunnel: implement support for ip6 encap (Phil Sutter) [1329730]
+- lwtunnel: fix argument parsing (Phil Sutter) [1329730]
+- lwtunnel: Add encapsulation support to ip route (Phil Sutter) [1329730]
+- libnetlink: introduce rta_nest and u8, u16, u64 helpers for nesting within rtattr (Phil Sutter) [1329730]
+- utils: add missing return value (Phil Sutter) [1329730]
+- remove unnecessary extern (Phil Sutter) [1329730]
+- ss: Add support for SCTP protocol (Phil Sutter) [1063934]
+- include: Add linux/sctp.h (Phil Sutter) [1063934]
+- update inet_diag.h header (Phil Sutter) [1063934]
+- macsec: fix byte ordering on input/display of 'sci' (Davide Caratti) [1355629]
+- macsec: fix input of 'port', improve documentation of 'address' (Davide Caratti) [1355629]
+- misc/ss: tcp cwnd should be unsigned (Davide Caratti) [1375215]
+
 * Thu Aug 25 2016 Phil Sutter <psutter@redhat.com> [3.10.0-74.el7]
 - ip route: restore_handler should check tb[RTA_PREFSRC] for local networks (Phil Sutter) [1362728]
 
