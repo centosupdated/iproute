@@ -2,7 +2,7 @@
 
 %define rpmversion 4.11.0
 %define baserelease 0.el7
-%define specrelease 4%{?dist}
+%define specrelease 14%{?dist}
 %define pkg_release %{specrelease}%{?buildid}
 
 Summary:            Advanced IP routing and network device configuration tools
@@ -24,6 +24,40 @@ Patch5:             0006-ss-Fix-for-added-diag-support-check.patch
 Patch6:             0007-tc-simple.8-Fix-reference-to-non-existing-tc-actions.patch
 Patch7:             0008-lib-bpf-Fix-bytecode-file-parsing.patch
 Patch8:             0009-tc-simple.8-Fix-one-more-reference-to-non-existing-t.patch
+Patch9:             0010-tc-m_xt-Prevent-a-segfault-in-libipt.patch
+Patch10:            0011-link_gre6-really-support-encaplimit-option.patch
+Patch11:            0012-tc-fix-typo-in-manpage.patch
+Patch12:            0013-ip-neigh-allow-flush-FAILED-neighbour-entry.patch
+Patch13:            0014-netns-avoid-directory-traversal.patch
+Patch14:            0015-utils-return-default-family-when-rtm_family-is-not-R.patch
+Patch15:            0016-link_gre6-Fix-for-changing-tclass-flowlabel.patch
+Patch16:            0017-netlink-Change-rtnl_dump_done-to-always-show-error.patch
+Patch17:            0018-libnetlink-drop-unused-parameter-to-rtnl_dump_done.patch
+Patch18:            0019-iproute-Add-support-for-extended-ack-to-rtnl_talk.patch
+Patch19:            0020-iplink-check-for-message-truncation-in-iplink_get.patch
+Patch20:            0021-iplink-double-the-buffer-size-also-in-iplink_get.patch
+Patch21:            0022-lib-libnetlink-re-malloc-buff-if-size-is-not-enough.patch
+Patch22:            0023-lib-libnetlink-update-rtnl_talk-to-support-malloc-bu.patch
+Patch23:            0024-Update-linux-headers.patch
+Patch24:            0025-devlink-Change-netlink-attribute-validation.patch
+Patch25:            0026-devlink-Add-support-for-pipeline-debug-dpipe.patch
+Patch26:            0027-tc-Reflect-HW-offload-status.patch
+Patch27:            0028-pedit-Fix-a-typo-in-warning.patch
+Patch28:            0029-pedit-Do-not-allow-using-retain-for-too-big-fields.patch
+Patch29:            0030-pedit-Check-for-extended-capability-in-protocol-pars.patch
+Patch30:            0031-pedit-Introduce-ipv6-support.patch
+Patch31:            0032-devlink-Add-option-to-set-and-show-eswitch-encapsula.patch
+Patch32:            0033-tc-flower-add-support-for-tcp-flags.patch
+Patch33:            0034-iplink-Update-usage-in-help-message.patch
+Patch34:            0035-tc-flower-add-support-for-matching-on-ip-tos-and-ttl.patch
+Patch35:            0036-iproute-build-more-easily-on-Android.patch
+Patch36:            0037-uapi-add-include-linux-vm_sockets_diag.h.patch
+Patch37:            0038-ss-allow-AF_FAMILY-constants-32.patch
+Patch38:            0039-ss-add-AF_VSOCK-support.patch
+Patch39:            0040-link_gre6-Detect-invalid-encaplimit-values.patch
+Patch40:            0041-man-tc-csum.8-Fix-inconsistency-in-example-descripti.patch
+Patch41:            0042-tc-fix-command-tc-actions-del-hang-issue.patch
+Patch42:            0043-ip-link-Fix-use-after-free-in-nl_get_ll_addr_len.patch
 License:            GPLv2+ and Public Domain
 BuildRequires:      bison
 BuildRequires:      flex
@@ -55,6 +89,7 @@ kernel.
 Summary:            ip and tc documentation with examples
 Group:              Applications/System
 License:            GPLv2+
+Requires:           %{name} = %{version}-%{release}
 
 %description doc
 The iproute documentation contains howtos and examples of settings.
@@ -63,6 +98,7 @@ The iproute documentation contains howtos and examples of settings.
 Summary:            iproute development files
 Group:              Development/Libraries
 License:            GPLv2+
+Requires:           %{name} = %{version}-%{release}
 Provides:           iproute-static = %{version}-%{release}
 
 %description devel
@@ -75,7 +111,7 @@ sed -i 's/iproute-doc/%{name}-%{version}/' man/man8/lnstat.8
 %build
 export LIBDIR=/%{_libdir}
 export IPT_LIB_DIR=/%{_lib}/xtables
-export CFLAGS="${CFLAGS:-%optflags}"
+export CFLAGS="${CFLAGS:-%optflags} -fno-exceptions"
 ./configure
 make %{?_smp_mflags}
 make -C doc
@@ -134,6 +170,63 @@ cat %{SOURCE3} >>%{buildroot}%{_sysconfdir}/iproute2/rt_dsfield
 %{_includedir}/iproute2/bpf_elf.h
 
 %changelog
+* Tue Mar 06 2018 Phil Sutter <psutter@redhat.com> [4.11.0-14.el7]
+- ip-link: Fix use after free in nl_get_ll_addr_len() (Phil Sutter) [1550097]
+
+* Fri Dec 15 2017 Phil Sutter <psutter@redhat.com> [4.11.0-13.el7]
+- tc: fix command "tc actions del" hang issue (Phil Sutter) [1526394]
+
+* Wed Dec 06 2017 Phil Sutter <psutter@redhat.com> [4.11.0-12.el7]
+- man: tc-csum.8: Fix inconsistency in example description (Phil Sutter) [1417162]
+- link_gre6: Detect invalid encaplimit values (Phil Sutter) [1459600]
+
+* Mon Nov 13 2017 Phil Sutter <psutter@redhat.com> [4.11.0-11.el7]
+- ss: add AF_VSOCK support (Stefano Brivio) [1472759]
+- ss: allow AF_FAMILY constants >32 (Stefano Brivio) [1472759]
+- uapi: add include linux/vm_sockets_diag.h (Stefano Brivio) [1472759]
+- iproute: build more easily on Android (Phil Sutter) [1472759]
+
+* Fri Nov 10 2017 Phil Sutter <psutter@redhat.com> [4.11.0-10.el7]
+- tc: flower: add support for matching on ip tos and ttl (Kamal Heib) [1456539]
+- iplink: Update usage in help message (Kamal Heib) [1456539]
+- tc: flower: add support for tcp flags (Kamal Heib) [1456539]
+- devlink: Add option to set and show eswitch encapsulation support (Kamal Heib) [1456539]
+- pedit: Introduce ipv6 support (Kamal Heib) [1456539]
+- pedit: Check for extended capability in protocol parser (Kamal Heib) [1456539]
+- pedit: Do not allow using retain for too big fields (Kamal Heib) [1456539]
+- pedit: Fix a typo in warning (Kamal Heib) [1456539]
+- tc: Reflect HW offload status (Kamal Heib) [1456539]
+- devlink: Add support for pipeline debug (dpipe) (Kamal Heib) [1456539]
+- devlink: Change netlink attribute validation (Kamal Heib) [1456539]
+- Update linux headers (Phil Sutter) [1456539]
+
+* Wed Nov 08 2017 Phil Sutter <psutter@redhat.com> [4.11.0-9.el7]
+- lib/libnetlink: update rtnl_talk to support malloc buff at run time (Hangbin Liu) [1380803]
+- lib/libnetlink: re malloc buff if size is not enough (Hangbin Liu) [1380803]
+- iplink: double the buffer size also in iplink_get() (Hangbin Liu) [1380803]
+- iplink: check for message truncation in iplink_get() (Hangbin Liu) [1380803]
+- iproute: Add support for extended ack to rtnl_talk (Hangbin Liu) [1380803]
+- libnetlink: drop unused parameter to rtnl_dump_done (Hangbin Liu) [1380803]
+- netlink: Change rtnl_dump_done to always show error (Hangbin Liu) [1380803]
+
+* Fri Oct 20 2017 Phil Sutter <psutter@redhat.com> [4.11.0-8.el7]
+- Fix subpackage dependencies (don't require base package ARCH) (Phil Sutter) [1489548]
+
+* Wed Oct 18 2017 Phil Sutter <psutter@redhat.com> [4.11.0-7.el7]
+- Make sub-packages depend on base package (Phil Sutter) [1489548]
+
+* Fri Oct 06 2017 Phil Sutter <psutter@redhat.com> [4.11.0-6.el7]
+- link_gre6: Fix for changing tclass/flowlabel (Phil Sutter) [1487486]
+- utils: return default family when rtm_family is not RTNL_FAMILY_IPMR/IP6MR (Stefano Brivio) [1475762]
+- netns: avoid directory traversal (Phil Sutter) [1468529]
+- Disable -fexceptions CFLAG passed by build system (Phil Sutter) [1418715]
+
+* Thu Sep 28 2017 Phil Sutter <psutter@redhat.com> [4.11.0-5.el7]
+- ip neigh: allow flush FAILED neighbour entry (Matteo Croce) [1469945]
+- tc: fix typo in manpage (Phil Sutter) [1417162]
+- link_gre6: really support encaplimit option (Phil Sutter) [1459600]
+- tc: m_xt: Prevent a segfault in libipt (Phil Sutter) [1465599]
+
 * Wed Sep 06 2017 Phil Sutter <psutter@redhat.com> [4.11.0-4.el7]
 - tc-simple.8: Fix one more reference to non-existing tc-actions.8 (Phil Sutter) [1477523]
 
