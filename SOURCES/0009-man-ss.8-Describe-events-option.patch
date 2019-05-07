@@ -1,0 +1,37 @@
+From 222a4bb5ed730ff84a984a49d4f7fea39e930f97 Mon Sep 17 00:00:00 2001
+From: Phil Sutter <psutter@redhat.com>
+Date: Thu, 13 Sep 2018 20:38:04 +0200
+Subject: [PATCH] man: ss.8: Describe --events option
+
+Bugzilla: https://bugzilla.redhat.com/show_bug.cgi?id=1612704
+Upstream Status: iproute2.git commit d559db725cfe0
+
+commit d559db725cfe033718d7bcfff01285c194a6e92d
+Author: Phil Sutter <phil@nwl.cc>
+Date:   Thu Aug 16 12:28:02 2018 +0200
+
+    man: ss.8: Describe --events option
+
+    Signed-off-by: Phil Sutter <phil@nwl.cc>
+    Signed-off-by: Stephen Hemminger <stephen@networkplumber.org>
+---
+ man/man8/ss.8 | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/man/man8/ss.8 b/man/man8/ss.8
+index 28033d8..7a6572b 100644
+--- a/man/man8/ss.8
++++ b/man/man8/ss.8
+@@ -242,6 +242,9 @@ Print summary statistics. This option does not parse socket lists obtaining
+ summary from various sources. It is useful when amount of sockets is so huge
+ that parsing /proc/net/tcp is painful.
+ .TP
++.B \-E, \-\-events
++Continually display sockets as they are destroyed
++.TP
+ .B \-Z, \-\-context
+ As the
+ .B \-p
+-- 
+1.8.3.1
+

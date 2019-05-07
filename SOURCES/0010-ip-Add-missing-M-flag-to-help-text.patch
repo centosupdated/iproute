@@ -1,0 +1,36 @@
+From 093a6272457a68f18bd992f3667051bcd31e32bc Mon Sep 17 00:00:00 2001
+From: Phil Sutter <psutter@redhat.com>
+Date: Thu, 13 Sep 2018 20:38:04 +0200
+Subject: [PATCH] ip: Add missing -M flag to help text
+
+Bugzilla: https://bugzilla.redhat.com/show_bug.cgi?id=1612704
+Upstream Status: iproute2.git commit 644b9c238c2dd
+
+commit 644b9c238c2dde8b0b931d153fc6719e00ebfc6b
+Author: Phil Sutter <phil@nwl.cc>
+Date:   Thu Aug 16 12:27:59 2018 +0200
+
+    ip: Add missing -M flag to help text
+
+    Signed-off-by: Phil Sutter <phil@nwl.cc>
+    Signed-off-by: Stephen Hemminger <stephen@networkplumber.org>
+---
+ ip/ip.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/ip/ip.c b/ip/ip.c
+index 71d5170..bb964f3 100644
+--- a/ip/ip.c
++++ b/ip/ip.c
+@@ -55,7 +55,7 @@ static void usage(void)
+ "       OPTIONS := { -V[ersion] | -s[tatistics] | -d[etails] | -r[esolve] |\n"
+ "                    -h[uman-readable] | -iec | -j[son] | -p[retty] |\n"
+ "                    -f[amily] { inet | inet6 | ipx | dnet | mpls | bridge | link } |\n"
+-"                    -4 | -6 | -I | -D | -B | -0 |\n"
++"                    -4 | -6 | -I | -D | -M | -B | -0 |\n"
+ "                    -l[oops] { maximum-addr-flush-attempts } | -br[ief] |\n"
+ "                    -o[neline] | -t[imestamp] | -ts[hort] | -b[atch] [filename] |\n"
+ "                    -rc[vbuf] [size] | -n[etns] name | -a[ll] | -c[olor]}\n");
+-- 
+1.8.3.1
+
