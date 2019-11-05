@@ -1,7 +1,7 @@
 %global             cbq_version v0.7.3
 
 %define rpmversion 4.18.0
-%define specrelease 11%{?dist}
+%define specrelease 15%{?dist}
 %define pkg_release %{specrelease}%{?buildid}
 
 Summary:            Advanced IP routing and network device configuration tools
@@ -58,6 +58,38 @@ Patch40:            0041-iplink-fix-incorrect-any-address-handling-for-ip-tun.pa
 Patch41:            0042-l2tp-Fix-printing-of-cookie-and-peer_cookie-values.patch
 Patch42:            0043-tc-f_flower-add-geneve-option-match-support-to-flowe.patch
 Patch43:            0044-tc-m_tunnel_key-Add-tunnel-option-support-to-act_tun.patch
+Patch44:            0045-ip-rule-Add-ipproto-and-port-range-to-filter-list.patch
+Patch45:            0046-tc-flower-Add-support-for-QinQ.patch
+Patch46:            0047-uapi-update-ib_verbs.patch
+Patch47:            0048-rdma-Fix-representation-of-PortInfo-CapabilityMask.patch
+Patch48:            0049-devlink-Add-param-command-support.patch
+Patch49:            0050-libnetlink-Convert-GETADDR-dumps-to-use-rtnl_addrdum.patch
+Patch50:            0051-rdma-Update-kernel-include-file-to-support-IB-device.patch
+Patch51:            0052-rdma-Introduce-command-execution-helper-with-require.patch
+Patch52:            0053-rdma-Add-an-option-to-rename-IB-device-interface.patch
+Patch53:            0054-rdma-Document-IB-device-renaming-option.patch
+Patch54:            0055-iplink-add-support-for-reporting-multiple-XDP-progra.patch
+Patch55:            0056-bpf-move-bpf_elf_map-fixup-notification-under-verbos.patch
+Patch56:            0057-bpf-remove-strict-dependency-on-af_alg.patch
+Patch57:            0058-bpf-implement-bpf-to-bpf-calls-support.patch
+Patch58:            0059-bpf-implement-btf-handling-and-map-annotation.patch
+Patch59:            0060-bpf-check-map-symbol-type-properly-with-newer-llvm-c.patch
+Patch60:            0061-Use-libbsd-for-strlcpy-if-available.patch
+Patch61:            0062-Include-bsd-string.h-only-in-include-utils.h.patch
+Patch62:            0063-bpf-initialise-map-symbol-before-retrieving-and-comp.patch
+Patch63:            0064-lib-bpf-fix-build-warning-if-no-elf.patch
+Patch64:            0065-bpf-add-btf-func-and-func_proto-kind-support.patch
+Patch65:            0066-uapi-update-headers-to-4.20-rc1.patch
+Patch66:            0067-uapi-update-bpf-header.patch
+Patch67:            0068-Update-kernel-headers.patch
+Patch68:            0069-ip-xfrm-Respect-family-in-deleteall-and-list-command.patch
+Patch69:            0070-ss-Review-ssfilter.patch
+Patch70:            0071-ip-reset-netns-after-each-command-in-batch-mode.patch
+Patch71:            0072-tc-introduce-support-for-chain-templates.patch
+Patch72:            0073-m_mirred-don-t-bail-if-the-control-action-is-missing.patch
+Patch73:            0074-netns-switch-netns-in-the-child-when-executing-comma.patch
+Patch74:            0075-ip-vrf-use-hook-to-change-VRF-in-the-child.patch
+Patch75:            0076-netns-make-netns_-save-restore-static.patch
 License:            GPLv2+ and Public Domain
 BuildRequires:      bison
 BuildRequires:      elfutils-libelf-devel
@@ -202,6 +234,46 @@ cat %{SOURCE3} >>%{buildroot}%{_sysconfdir}/iproute2/rt_dsfield
 %{_includedir}/iproute2/bpf_elf.h
 
 %changelog
+* Thu Jul 04 2019 Andrea Claudi <aclaudi@redhat.com> [4.18.0-15.el8]
+- netns: make netns_{save,restore} static (Andrea Claudi) [1719759]
+- ip vrf: use hook to change VRF in the child (Andrea Claudi) [1719759]
+- netns: switch netns in the child when executing commands (Andrea Claudi) [1719759]
+- m_mirred: don't bail if the control action is missing (Andrea Claudi) [1711760]
+- tc: introduce support for chain templates (Andrea Claudi) [1710291]
+- ip: reset netns after each command in batch mode (Andrea Claudi) [1671016]
+
+* Thu Jun 20 2019 Andrea Claudi <aclaudi@redhat.com> [4.18.0-14.el8]
+- ss: Review ssfilter (Andrea Claudi) [1698401]
+
+* Fri Jun 14 2019 Andrea Claudi <aclaudi@redhat.com> [4.18.0-13.el8]
+- ip-xfrm: Respect family in deleteall and list commands (Andrea Claudi) [1656717]
+- Update kernel headers (Andrea Claudi) [1716361]
+- uapi: update bpf header (Andrea Claudi) [1716361]
+- uapi: update headers to 4.20-rc1 (Andrea Claudi) [1716361]
+- bpf: add btf func and func_proto kind support (Andrea Claudi) [1716361]
+- lib/bpf: fix build warning if no elf (Andrea Claudi) [1716361]
+- bpf: initialise map symbol before retrieving and comparing its type (Andrea Claudi) [1716361]
+- Include bsd/string.h only in include/utils.h (Andrea Claudi) [1716361]
+- Use libbsd for strlcpy if available (Andrea Claudi) [1716361]
+- bpf: check map symbol type properly with newer llvm compiler (Andrea Claudi) [1716361]
+- bpf: implement btf handling and map annotation (Andrea Claudi) [1716361]
+- bpf: implement bpf to bpf calls support (Andrea Claudi) [1716361]
+- bpf: remove strict dependency on af_alg (Andrea Claudi) [1716361]
+- bpf: move bpf_elf_map fixup notification under verbose (Andrea Claudi) [1716361]
+- iplink: add support for reporting multiple XDP programs (Andrea Claudi) [1716361]
+- rdma: Document IB device renaming option (Andrea Claudi) [1663228]
+- rdma: Add an option to rename IB device interface (Andrea Claudi) [1663228]
+- rdma: Introduce command execution helper with required device name (Andrea Claudi) [1663228]
+- rdma: Update kernel include file to support IB device renaming (Andrea Claudi) [1663228]
+- libnetlink: Convert GETADDR dumps to use rtnl_addrdump_req (Andrea Claudi) [1716772]
+
+* Wed May 29 2019 Andrea Claudi <aclaudi@redhat.com> [4.18.0-12.el8]
+- devlink: Add param command support (Andrea Claudi) [1663199]
+- rdma: Fix representation of PortInfo CapabilityMask (Andrea Claudi) [1664694]
+- uapi: update ib_verbs (Andrea Claudi) [1664694]
+- tc: flower: Add support for QinQ (Andrea Claudi) [1615928]
+- ip rule: Add ipproto and port range to filter list (Andrea Claudi) [1678111]
+
 * Thu Jan 31 2019 Phil Sutter <psutter@redhat.com> [4.18.0-11.el8]
 - tc: m_tunnel_key: Add tunnel option support to act_tunnel_key (Phil Sutter) [1654761]
 - tc: f_flower: add geneve option match support to flower (Phil Sutter) [1654761]
