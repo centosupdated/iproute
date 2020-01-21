@@ -1,7 +1,5 @@
-%global             cbq_version v0.7.3
-
-%define rpmversion 4.18.0
-%define specrelease 13%{?dist}
+%define rpmversion 5.3.0
+%define specrelease 1%{?dist}
 %define pkg_release %{specrelease}%{?buildid}
 
 Summary:            Advanced IP routing and network device configuration tools
@@ -14,75 +12,6 @@ Source0:            http://kernel.org/pub/linux/utils/net/%{name}2/%{name}2-%{ve
 Source1:            cbq-0000.example
 Source2:            avpkt
 Source3:            rt_dsfield.deprecated
-Patch0:             0001-man-bridge.8-Document-oneline-option.patch
-Patch1:             0002-bridge-trivial-Make-help-text-consistent.patch
-Patch2:             0003-devlink-trivial-Make-help-text-consistent.patch
-Patch3:             0004-man-devlink.8-Document-verbose-option.patch
-Patch4:             0005-genl-Fix-help-text.patch
-Patch5:             0006-man-ifstat.8-Document-json-and-pretty-options.patch
-Patch6:             0007-man-rtacct.8-Fix-nstat-options.patch
-Patch7:             0008-rtmon-List-options-in-help-text.patch
-Patch8:             0009-man-ss.8-Describe-events-option.patch
-Patch9:             0010-ip-Add-missing-M-flag-to-help-text.patch
-Patch10:            0011-iprule-Fix-destination-prefix-output.patch
-Patch11:            0012-tc-act_tunnel_key-Enable-setup-of-tos-and-ttl.patch
-Patch12:            0013-tc-flower-Add-match-on-encapsulating-tos-ttl.patch
-Patch13:            0014-Update-kernel-headers.patch
-Patch14:            0015-ip-route-Fix-segfault-with-many-nexthops.patch
-Patch15:            0016-bridge-mdb-fix-missing-new-line-when-show-bridge-mdb.patch
-Patch16:            0017-lib-introduce-print_nl.patch
-Patch17:            0018-bridge-fdb-Fix-for-missing-keywords-in-non-JSON-outp.patch
-Patch18:            0019-ip-addrlabel-Fix-printing-of-label-value.patch
-Patch19:            0020-iplink_vxlan-take-into-account-preferred_family-crea.patch
-Patch20:            0021-json-make-0xhex-handle-u64.patch
-Patch21:            0022-macsec-fix-off-by-one-when-parsing-attributes.patch
-Patch22:            0023-uapi-add-snmp-header-file.patch
-Patch23:            0024-utils-fix-get_rtnl_link_stats_rta-stats-parsing.patch
-Patch24:            0025-tc-htb-Print-default-value-in-hex.patch
-Patch25:            0026-libnetlink-fix-leak-and-using-unused-memory-on-error.patch
-Patch26:            0027-libnetlink-don-t-return-error-on-success.patch
-Patch27:            0028-libnetlink-fix-use-after-free-of-message-buf.patch
-Patch28:            0029-devlink-Fix-error-reporting-in-cmd_resource_set.patch
-Patch29:            0030-rdma-Fix-for-ineffective-check-in-add_filter.patch
-Patch30:            0031-ip-route-Fix-for-memleak-in-error-path.patch
-Patch31:            0032-rdma-Don-t-pass-garbage-to-rd_check_is_filtered.patch
-Patch32:            0033-ip-route-Fix-parse_encap_seg6-srh-parsing.patch
-Patch33:            0034-tipc-Drop-unused-variable-genl.patch
-Patch34:            0035-tc-Remove-pointless-assignments-in-batch.patch
-Patch35:            0036-tc_util-Add-support-for-showing-TCA_STATS_BASIC_HW-s.patch
-Patch36:            0037-Update-kernel-headers.patch
-Patch37:            0038-man-ip-route.8-Document-nexthop-limit.patch
-Patch38:            0039-ip-route-Fix-nexthop-encap-parsing.patch
-Patch39:            0040-man-rdma-Add-reference-to-rdma-resource.8.patch
-Patch40:            0041-iplink-fix-incorrect-any-address-handling-for-ip-tun.patch
-Patch41:            0042-l2tp-Fix-printing-of-cookie-and-peer_cookie-values.patch
-Patch42:            0043-tc-f_flower-add-geneve-option-match-support-to-flowe.patch
-Patch43:            0044-tc-m_tunnel_key-Add-tunnel-option-support-to-act_tun.patch
-Patch44:            0045-ip-rule-Add-ipproto-and-port-range-to-filter-list.patch
-Patch45:            0046-tc-flower-Add-support-for-QinQ.patch
-Patch46:            0047-uapi-update-ib_verbs.patch
-Patch47:            0048-rdma-Fix-representation-of-PortInfo-CapabilityMask.patch
-Patch48:            0049-devlink-Add-param-command-support.patch
-Patch49:            0050-libnetlink-Convert-GETADDR-dumps-to-use-rtnl_addrdum.patch
-Patch50:            0051-rdma-Update-kernel-include-file-to-support-IB-device.patch
-Patch51:            0052-rdma-Introduce-command-execution-helper-with-require.patch
-Patch52:            0053-rdma-Add-an-option-to-rename-IB-device-interface.patch
-Patch53:            0054-rdma-Document-IB-device-renaming-option.patch
-Patch54:            0055-iplink-add-support-for-reporting-multiple-XDP-progra.patch
-Patch55:            0056-bpf-move-bpf_elf_map-fixup-notification-under-verbos.patch
-Patch56:            0057-bpf-remove-strict-dependency-on-af_alg.patch
-Patch57:            0058-bpf-implement-bpf-to-bpf-calls-support.patch
-Patch58:            0059-bpf-implement-btf-handling-and-map-annotation.patch
-Patch59:            0060-bpf-check-map-symbol-type-properly-with-newer-llvm-c.patch
-Patch60:            0061-Use-libbsd-for-strlcpy-if-available.patch
-Patch61:            0062-Include-bsd-string.h-only-in-include-utils.h.patch
-Patch62:            0063-bpf-initialise-map-symbol-before-retrieving-and-comp.patch
-Patch63:            0064-lib-bpf-fix-build-warning-if-no-elf.patch
-Patch64:            0065-bpf-add-btf-func-and-func_proto-kind-support.patch
-Patch65:            0066-uapi-update-headers-to-4.20-rc1.patch
-Patch66:            0067-uapi-update-bpf-header.patch
-Patch67:            0068-Update-kernel-headers.patch
-Patch68:            0069-ip-xfrm-Respect-family-in-deleteall-and-list-command.patch
 License:            GPLv2+ and Public Domain
 BuildRequires:      bison
 BuildRequires:      elfutils-libelf-devel
@@ -161,7 +90,7 @@ export CONFDIR='%{_sysconfdir}/iproute2'
 export DOCDIR='%{_docdir}'
 %make_install
 
-install -m755 examples/cbq.init-%{cbq_version} ${DESTDIR}/${SBINDIR}/cbq
+install -m755 examples/cbqinit.eth1 ${DESTDIR}/${SBINDIR}/cbq
 echo '.so man8/tc-cbq.8' > %{buildroot}%{_mandir}/man8/cbq.8
 
 install -d -m755 %{buildroot}%{_sysconfdir}/sysconfig/cbq
@@ -185,7 +114,7 @@ cat %{SOURCE3} >>%{buildroot}%{_sysconfdir}/iproute2/rt_dsfield
 %dir %{_sysconfdir}/iproute2
 %{!?_licensedir:%global license %%doc}
 %license COPYING
-%doc README README.decnet README.iproute2+tc README.distribution README.lnstat
+%doc README README.iproute2+tc README.distribution README.lnstat
 %{_mandir}/man7/*
 %exclude %{_mandir}/man7/tc-*
 %{_mandir}/man8/*
@@ -227,6 +156,20 @@ cat %{SOURCE3} >>%{buildroot}%{_sysconfdir}/iproute2/rt_dsfield
 %{_includedir}/iproute2/bpf_elf.h
 
 %changelog
+* Tue Oct 15 2019 Andrea Claudi <aclaudi@redhat.com> [5.3.0-1.el8]
+- New version 5.3.0 [1752857]
+
+* Thu Jul 04 2019 Andrea Claudi <aclaudi@redhat.com> [4.18.0-15.el8]
+- netns: make netns_{save,restore} static (Andrea Claudi) [1719759]
+- ip vrf: use hook to change VRF in the child (Andrea Claudi) [1719759]
+- netns: switch netns in the child when executing commands (Andrea Claudi) [1719759]
+- m_mirred: don't bail if the control action is missing (Andrea Claudi) [1711760]
+- tc: introduce support for chain templates (Andrea Claudi) [1710291]
+- ip: reset netns after each command in batch mode (Andrea Claudi) [1671016]
+
+* Thu Jun 20 2019 Andrea Claudi <aclaudi@redhat.com> [4.18.0-14.el8]
+- ss: Review ssfilter (Andrea Claudi) [1698401]
+
 * Fri Jun 14 2019 Andrea Claudi <aclaudi@redhat.com> [4.18.0-13.el8]
 - ip-xfrm: Respect family in deleteall and list commands (Andrea Claudi) [1656717]
 - Update kernel headers (Andrea Claudi) [1716361]
