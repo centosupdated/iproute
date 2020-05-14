@@ -1,5 +1,5 @@
 %define rpmversion 5.3.0
-%define specrelease 1%{?dist}
+%define specrelease 2%{?dist}
 %define pkg_release %{specrelease}%{?buildid}
 
 Summary:            Advanced IP routing and network device configuration tools
@@ -12,6 +12,14 @@ Source0:            http://kernel.org/pub/linux/utils/net/%{name}2/%{name}2-%{ve
 Source1:            cbq-0000.example
 Source2:            avpkt
 Source3:            rt_dsfield.deprecated
+Patch0:             0001-Update-kernel-headers.patch
+Patch1:             0002-Update-kernel-headers.patch
+Patch2:             0003-tc-implement-support-for-action-flags.patch
+Patch3:             0004-man-rdma-statistic-Add-filter-description.patch
+Patch4:             0005-man-rdma.8-Add-missing-resource-subcommand-descripti.patch
+Patch5:             0006-ip-xfrm-Fix-help-messages.patch
+Patch6:             0007-xfrm-not-try-to-delete-ipcomp-states-when-using-dele.patch
+Patch7:             0008-man-ip.8-Add-missing-vrf-subcommand-description.patch
 License:            GPLv2+ and Public Domain
 BuildRequires:      bison
 BuildRequires:      elfutils-libelf-devel
@@ -156,6 +164,16 @@ cat %{SOURCE3} >>%{buildroot}%{_sysconfdir}/iproute2/rt_dsfield
 %{_includedir}/iproute2/bpf_elf.h
 
 %changelog
+* Thu Apr 23 2020 Andrea Claudi <aclaudi@redhat.com> [5.3.0-2.el8]
+- man: ip.8: Add missing vrf subcommand description (Andrea Claudi) [1780010]
+- xfrm: not try to delete ipcomp states when using deleteall (Andrea Claudi) [1808634]
+- ip-xfrm: Fix help messages (Andrea Claudi) [1796045]
+- man: rdma.8: Add missing resource subcommand description (Andrea Claudi) [1786576]
+- man: rdma-statistic: Add filter description (Andrea Claudi) [1786565]
+- tc: implement support for action flags (Andrea Claudi) [1770671]
+- Update kernel headers (Andrea Claudi) [1770671]
+- Update kernel headers (Andrea Claudi) [1770671]
+
 * Tue Oct 15 2019 Andrea Claudi <aclaudi@redhat.com> [5.3.0-1.el8]
 - New version 5.3.0 [1752857]
 
