@@ -1,5 +1,5 @@
 %define rpmversion 5.3.0
-%define specrelease 2%{?dist}
+%define specrelease 4%{?dist}
 %define pkg_release %{specrelease}%{?buildid}
 
 Summary:            Advanced IP routing and network device configuration tools
@@ -20,6 +20,28 @@ Patch4:             0005-man-rdma.8-Add-missing-resource-subcommand-descripti.pa
 Patch5:             0006-ip-xfrm-Fix-help-messages.patch
 Patch6:             0007-xfrm-not-try-to-delete-ipcomp-states-when-using-dele.patch
 Patch7:             0008-man-ip.8-Add-missing-vrf-subcommand-description.patch
+Patch8:             0009-nstat-print-useful-error-messages-in-abort-cases.patch
+Patch9:             0010-ip-link-xstats-fix-TX-IGMP-reports-string.patch
+Patch10:            0011-ip-fix-ip-route-show-json-output-for-multipath-nexth.patch
+Patch11:            0012-man-bridge.8-fix-bridge-link-show-description.patch
+Patch12:            0013-xfrm-also-check-for-ipv6-state-in-xfrm_state_keep.patch
+Patch13:            0014-Update-kernel-headers-and-import-udp.h.patch
+Patch14:            0015-ip-xfrm-add-espintcp-encapsulation.patch
+Patch15:            0016-Update-kernel-headers-and-import-mptcp.h.patch
+Patch16:            0017-add-support-for-mptcp-netlink-interface.patch
+Patch17:            0018-Update-kernel-headers.patch
+Patch18:            0019-Update-kernel-headers.patch
+Patch19:            0020-ss-allow-dumping-MPTCP-subflow-information.patch
+Patch20:            0021-man-mptcp-man-page.patch
+Patch21:            0022-man-ip.8-add-reference-to-mptcp-man-page.patch
+Patch22:            0023-Update-kernel-headers.patch
+Patch23:            0024-iproute_lwtunnel-add-options-support-for-geneve-meta.patch
+Patch24:            0025-iproute_lwtunnel-add-options-support-for-vxlan-metad.patch
+Patch25:            0026-iproute_lwtunnel-add-options-support-for-erspan-meta.patch
+Patch26:            0027-tc-m_tunnel_key-add-options-support-for-vxlan.patch
+Patch27:            0028-tc-m_tunnel_key-add-options-support-for-erpsan.patch
+Patch28:            0029-tc-f_flower-add-options-support-for-vxlan.patch
+Patch29:            0030-tc-f_flower-add-options-support-for-erspan.patch
 License:            GPLv2+ and Public Domain
 BuildRequires:      bison
 BuildRequires:      elfutils-libelf-devel
@@ -164,6 +186,32 @@ cat %{SOURCE3} >>%{buildroot}%{_sysconfdir}/iproute2/rt_dsfield
 %{_includedir}/iproute2/bpf_elf.h
 
 %changelog
+* Fri Jun 05 2020 Andrea Claudi <aclaudi@redhat.com> [5.3.0-4.el8]
+- tc: f_flower: add options support for erspan (Andrea Claudi) [1830485]
+- tc: f_flower: add options support for vxlan (Andrea Claudi) [1830485]
+- tc: m_tunnel_key: add options support for erpsan (Andrea Claudi) [1830485]
+- tc: m_tunnel_key: add options support for vxlan (Andrea Claudi) [1830485]
+- iproute_lwtunnel: add options support for erspan metadata (Andrea Claudi) [1830485]
+- iproute_lwtunnel: add options support for vxlan metadata (Andrea Claudi) [1830485]
+- iproute_lwtunnel: add options support for geneve metadata (Andrea Claudi) [1830485]
+- Update kernel headers (Andrea Claudi) [1830485]
+- man: ip.8: add reference to mptcp man-page (Andrea Claudi) [1812207]
+- man: mptcp man page (Andrea Claudi) [1812207]
+- ss: allow dumping MPTCP subflow information (Andrea Claudi) [1812207]
+- Update kernel headers (Andrea Claudi) [1812207]
+- Update kernel headers (Andrea Claudi) [1812207]
+- add support for mptcp netlink interface (Andrea Claudi) [1812207]
+- Update kernel headers and import mptcp.h (Andrea Claudi) [1812207]
+- ip: xfrm: add espintcp encapsulation (Andrea Claudi) [1844045]
+- Update kernel headers and import udp.h (Andrea Claudi) [1844045]
+
+* Thu Apr 30 2020 Andrea Claudi <aclaudi@redhat.com> [5.3.0-3.el8]
+- xfrm: also check for ipv6 state in xfrm_state_keep (Andrea Claudi) [1828033]
+- man: bridge.8: fix bridge link show description (Andrea Claudi) [1817571]
+- ip: fix ip route show json output for multipath nexthops (Andrea Claudi) [1738633]
+- ip link: xstats: fix TX IGMP reports string (Andrea Claudi) [1796041]
+- nstat: print useful error messages in abort() cases (Andrea Claudi) [1824896]
+
 * Thu Apr 23 2020 Andrea Claudi <aclaudi@redhat.com> [5.3.0-2.el8]
 - man: ip.8: Add missing vrf subcommand description (Andrea Claudi) [1780010]
 - xfrm: not try to delete ipcomp states when using deleteall (Andrea Claudi) [1808634]

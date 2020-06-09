@@ -1,7 +1,4 @@
 From 864c5a906ccfe205f886aa4bfb69f738a9a4fb45 Mon Sep 17 00:00:00 2001
-Message-Id: <864c5a906ccfe205f886aa4bfb69f738a9a4fb45.1587661326.git.aclaudi@redhat.com>
-In-Reply-To: <4cd2ea662ae3255713a7de44e496e6ed32ade0c9.1587661326.git.aclaudi@redhat.com>
-References: <4cd2ea662ae3255713a7de44e496e6ed32ade0c9.1587661326.git.aclaudi@redhat.com>
 From: Andrea Claudi <aclaudi@redhat.com>
 Date: Thu, 16 Apr 2020 12:41:49 +0200
 Subject: [PATCH] Update kernel headers
@@ -139,5 +136,5 @@ index e16cb4e2af587..0f6f28b2e3010 100644
  /*
   * Flag values
 -- 
-2.25.3
+2.25.4
 

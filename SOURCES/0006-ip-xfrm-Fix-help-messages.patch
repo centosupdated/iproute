@@ -1,7 +1,4 @@
 From 028ce3bafd9c8415a0cd72ff135f9498d833db21 Mon Sep 17 00:00:00 2001
-Message-Id: <028ce3bafd9c8415a0cd72ff135f9498d833db21.1587661326.git.aclaudi@redhat.com>
-In-Reply-To: <4cd2ea662ae3255713a7de44e496e6ed32ade0c9.1587661326.git.aclaudi@redhat.com>
-References: <4cd2ea662ae3255713a7de44e496e6ed32ade0c9.1587661326.git.aclaudi@redhat.com>
 From: Andrea Claudi <aclaudi@redhat.com>
 Date: Wed, 15 Apr 2020 19:09:48 +0200
 Subject: [PATCH] ip-xfrm: Fix help messages
@@ -107,5 +104,5 @@ index b03ccc5807e90..7b413cd9b9a22 100644
  		"LIMIT := { time-soft | time-hard | time-use-soft | time-use-hard } SECONDS |\n"
  		"         { byte-soft | byte-hard } SIZE | { packet-soft | packet-hard } COUNT\n"
 -- 
-2.25.3
+2.25.4
 

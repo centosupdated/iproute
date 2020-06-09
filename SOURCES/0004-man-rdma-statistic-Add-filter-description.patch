@@ -1,7 +1,4 @@
 From f0596659bb2ba71bbe6ec80df9d54ea02775f40f Mon Sep 17 00:00:00 2001
-Message-Id: <f0596659bb2ba71bbe6ec80df9d54ea02775f40f.1587661326.git.aclaudi@redhat.com>
-In-Reply-To: <4cd2ea662ae3255713a7de44e496e6ed32ade0c9.1587661326.git.aclaudi@redhat.com>
-References: <4cd2ea662ae3255713a7de44e496e6ed32ade0c9.1587661326.git.aclaudi@redhat.com>
 From: Andrea Claudi <aclaudi@redhat.com>
 Date: Thu, 23 Apr 2020 12:47:12 +0200
 Subject: [PATCH] man: rdma-statistic: Add filter description
@@ -109,5 +106,5 @@ index ef0bbcf147a70..cd99b7ace73fc 100644
  	pr_out("       %s statistic qp show\n", rd->filename);
  	pr_out("       %s statistic qp show link mlx5_2/1\n", rd->filename);
 -- 
-2.25.3
+2.25.4
 

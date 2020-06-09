@@ -1,0 +1,144 @@
+From afc9c910cc9c818180364860b04535def3c19b6e Mon Sep 17 00:00:00 2001
+From: Andrea Claudi <aclaudi@redhat.com>
+Date: Thu, 4 Jun 2020 19:27:41 +0200
+Subject: [PATCH] ss: allow dumping MPTCP subflow information
+
+Bugzilla: https://bugzilla.redhat.com/show_bug.cgi?id=1812207
+Upstream Status: unknown commit 712fdd98c0839
+Conflicts: context changes and code slightly adapted in tcp_show_info()
+           due to missing commit 14cadc707b919 ("ss: allow dumping kTLS info")
+
+commit 712fdd98c0839540a50baca0fb858c7a72d18031
+Author: Davide Caratti <dcaratti@redhat.com>
+Date:   Thu Apr 23 15:37:09 2020 +0200
+
+    ss: allow dumping MPTCP subflow information
+
+     [root@f31 packetdrill]# ss -tni
+
+     ESTAB    0        0           192.168.82.247:8080           192.0.2.1:35273
+              cubic wscale:7,8 [...] tcp-ulp-mptcp flags:Mec token:0000(id:0)/5f856c60(id:0) seq:b810457db34209a5 sfseq:1 ssnoff:0 maplen:190
+
+    Additionally extends ss manpage to describe the new entry layout.
+
+    Signed-off-by: Davide Caratti <dcaratti@redhat.com>
+    Signed-off-by: Paolo Abeni <pabeni@redhat.com>
+    Signed-off-by: David Ahern <dsahern@gmail.com>
+---
+ man/man8/ss.8 |  5 ++++
+ misc/ss.c     | 69 +++++++++++++++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 74 insertions(+)
+
+diff --git a/man/man8/ss.8 b/man/man8/ss.8
+index 023d771b17878..c80853f98c49a 100644
+--- a/man/man8/ss.8
++++ b/man/man8/ss.8
+@@ -261,6 +261,11 @@ the pacing rate and max pacing rate
+ .TP
+ .B rcv_space:<rcv_space>
+ a helper variable for TCP internal auto tuning socket receive buffer
++.P
++.TP
++.B tcp-ulp-mptcp flags:[MmBbJjecv] token:<rem_token(rem_id)/loc_token(loc_id)> seq:<sn> sfseq:<ssn> ssnoff:<off> maplen:<maplen>
++MPTCP subflow information
++.P
+ .RE
+ .TP
+ .B \-\-tos
+diff --git a/misc/ss.c b/misc/ss.c
+index 363b4c8d87cd3..3d565af86087c 100644
+--- a/misc/ss.c
++++ b/misc/ss.c
+@@ -51,6 +51,7 @@
+ #include <linux/tipc.h>
+ #include <linux/tipc_netlink.h>
+ #include <linux/tipc_sockets_diag.h>
++#include <linux/mptcp.h>
+ 
+ /* AF_VSOCK/PF_VSOCK is only provided since glibc 2.18 */
+ #ifndef PF_VSOCK
+@@ -2751,6 +2752,59 @@ static void print_md5sig(struct tcp_diag_md5sig *sig)
+ 	print_escape_buf(sig->tcpm_key, sig->tcpm_keylen, " ,");
+ }
+ 
++static void mptcp_subflow_info(struct rtattr *tb[])
++{
++	u_int32_t flags = 0;
++
++	if (tb[MPTCP_SUBFLOW_ATTR_FLAGS]) {
++		char caps[32 + 1] = { 0 }, *cap = &caps[0];
++
++		flags = rta_getattr_u32(tb[MPTCP_SUBFLOW_ATTR_FLAGS]);
++
++		if (flags & MPTCP_SUBFLOW_FLAG_MCAP_REM)
++			*cap++ = 'M';
++		if (flags & MPTCP_SUBFLOW_FLAG_MCAP_LOC)
++			*cap++ = 'm';
++		if (flags & MPTCP_SUBFLOW_FLAG_JOIN_REM)
++			*cap++ = 'J';
++		if (flags & MPTCP_SUBFLOW_FLAG_JOIN_LOC)
++			*cap++ = 'j';
++		if (flags & MPTCP_SUBFLOW_FLAG_BKUP_REM)
++			*cap++ = 'B';
++		if (flags & MPTCP_SUBFLOW_FLAG_BKUP_LOC)
++			*cap++ = 'b';
++		if (flags & MPTCP_SUBFLOW_FLAG_FULLY_ESTABLISHED)
++			*cap++ = 'e';
++		if (flags & MPTCP_SUBFLOW_FLAG_CONNECTED)
++			*cap++ = 'c';
++		if (flags & MPTCP_SUBFLOW_FLAG_MAPVALID)
++			*cap++ = 'v';
++		if (flags)
++			out(" flags:%s", caps);
++	}
++	if (tb[MPTCP_SUBFLOW_ATTR_TOKEN_REM] &&
++	    tb[MPTCP_SUBFLOW_ATTR_TOKEN_LOC] &&
++	    tb[MPTCP_SUBFLOW_ATTR_ID_REM] &&
++	    tb[MPTCP_SUBFLOW_ATTR_ID_LOC])
++		out(" token:%04x(id:%hhu)/%04x(id:%hhu)",
++		    rta_getattr_u32(tb[MPTCP_SUBFLOW_ATTR_TOKEN_REM]),
++		    rta_getattr_u8(tb[MPTCP_SUBFLOW_ATTR_ID_REM]),
++		    rta_getattr_u32(tb[MPTCP_SUBFLOW_ATTR_TOKEN_LOC]),
++		    rta_getattr_u8(tb[MPTCP_SUBFLOW_ATTR_ID_LOC]));
++	if (tb[MPTCP_SUBFLOW_ATTR_MAP_SEQ])
++		out(" seq:%llx",
++		    rta_getattr_u64(tb[MPTCP_SUBFLOW_ATTR_MAP_SEQ]));
++	if (tb[MPTCP_SUBFLOW_ATTR_MAP_SFSEQ])
++		out(" sfseq:%x",
++		    rta_getattr_u32(tb[MPTCP_SUBFLOW_ATTR_MAP_SFSEQ]));
++	if (tb[MPTCP_SUBFLOW_ATTR_SSN_OFFSET])
++		out(" ssnoff:%x",
++		    rta_getattr_u32(tb[MPTCP_SUBFLOW_ATTR_SSN_OFFSET]));
++	if (tb[MPTCP_SUBFLOW_ATTR_MAP_DATALEN])
++		out(" maplen:%x",
++		    rta_getattr_u32(tb[MPTCP_SUBFLOW_ATTR_MAP_DATALEN]));
++}
++
+ #define TCPI_HAS_OPT(info, opt) !!(info->tcpi_options & (opt))
+ 
+ static void tcp_show_info(const struct nlmsghdr *nlh, struct inet_diag_msg *r,
+@@ -2906,6 +2960,21 @@ static void tcp_show_info(const struct nlmsghdr *nlh, struct inet_diag_msg *r,
+ 			print_md5sig(sig++);
+ 		}
+ 	}
++	if (tb[INET_DIAG_ULP_INFO]) {
++		struct rtattr *ulpinfo[INET_ULP_INFO_MAX + 1] = { 0 };
++
++		parse_rtattr_nested(ulpinfo, INET_ULP_INFO_MAX,
++				    tb[INET_DIAG_ULP_INFO]);
++
++		if (ulpinfo[INET_ULP_INFO_MPTCP]) {
++			struct rtattr *sfinfo[MPTCP_SUBFLOW_ATTR_MAX + 1] =
++				{ 0 };
++
++			parse_rtattr_nested(sfinfo, MPTCP_SUBFLOW_ATTR_MAX,
++					    ulpinfo[INET_ULP_INFO_MPTCP]);
++			mptcp_subflow_info(sfinfo);
++		}
++	}
+ }
+ 
+ static const char *format_host_sa(struct sockaddr_storage *sa)
+-- 
+2.26.2
+

@@ -1,7 +1,4 @@
 From 44362b42a40ed0f3a3598f55318ed4b0c9f8eb94 Mon Sep 17 00:00:00 2001
-Message-Id: <44362b42a40ed0f3a3598f55318ed4b0c9f8eb94.1587661326.git.aclaudi@redhat.com>
-In-Reply-To: <4cd2ea662ae3255713a7de44e496e6ed32ade0c9.1587661326.git.aclaudi@redhat.com>
-References: <4cd2ea662ae3255713a7de44e496e6ed32ade0c9.1587661326.git.aclaudi@redhat.com>
 From: Andrea Claudi <aclaudi@redhat.com>
 Date: Thu, 23 Apr 2020 12:49:03 +0200
 Subject: [PATCH] man: rdma.8: Add missing resource subcommand description
@@ -50,5 +47,5 @@ index ef29b1c633644..221bf3343bf4c 100644
  .B sys
  - RDMA subsystem related.
 -- 
-2.25.3
+2.25.4
 

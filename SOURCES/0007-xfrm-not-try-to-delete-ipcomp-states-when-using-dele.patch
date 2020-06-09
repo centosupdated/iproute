@@ -1,7 +1,4 @@
 From 7c1351ea866ec811ade4452b5f1791b34b0effe3 Mon Sep 17 00:00:00 2001
-Message-Id: <7c1351ea866ec811ade4452b5f1791b34b0effe3.1587661326.git.aclaudi@redhat.com>
-In-Reply-To: <4cd2ea662ae3255713a7de44e496e6ed32ade0c9.1587661326.git.aclaudi@redhat.com>
-References: <4cd2ea662ae3255713a7de44e496e6ed32ade0c9.1587661326.git.aclaudi@redhat.com>
 From: Andrea Claudi <aclaudi@redhat.com>
 Date: Thu, 16 Apr 2020 12:10:23 +0200
 Subject: [PATCH] xfrm: not try to delete ipcomp states when using deleteall
@@ -54,5 +51,5 @@ index 7b413cd9b9a22..d014444e9af4f 100644
  		fprintf(stderr, "State buffer overflow\n");
  		return -1;
 -- 
-2.25.3
+2.25.4
 

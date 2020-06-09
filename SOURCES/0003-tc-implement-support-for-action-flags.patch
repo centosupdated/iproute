@@ -1,7 +1,4 @@
 From a3d12445422afa12a67a7cd121b7add89f6c7d67 Mon Sep 17 00:00:00 2001
-Message-Id: <a3d12445422afa12a67a7cd121b7add89f6c7d67.1587661326.git.aclaudi@redhat.com>
-In-Reply-To: <4cd2ea662ae3255713a7de44e496e6ed32ade0c9.1587661326.git.aclaudi@redhat.com>
-References: <4cd2ea662ae3255713a7de44e496e6ed32ade0c9.1587661326.git.aclaudi@redhat.com>
 From: Andrea Claudi <aclaudi@redhat.com>
 Date: Thu, 16 Apr 2020 12:41:49 +0200
 Subject: [PATCH] tc: implement support for action flags
@@ -115,5 +112,5 @@ index bdc62720879c1..c46aeaafa8ebf 100644
  	return 0;
  }
 -- 
-2.25.3
+2.25.4
 

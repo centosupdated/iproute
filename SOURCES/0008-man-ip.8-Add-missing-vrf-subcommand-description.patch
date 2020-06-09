@@ -1,7 +1,4 @@
 From 310becad3223411bc26e0401a838f2a7063406f3 Mon Sep 17 00:00:00 2001
-Message-Id: <310becad3223411bc26e0401a838f2a7063406f3.1587661326.git.aclaudi@redhat.com>
-In-Reply-To: <4cd2ea662ae3255713a7de44e496e6ed32ade0c9.1587661326.git.aclaudi@redhat.com>
-References: <4cd2ea662ae3255713a7de44e496e6ed32ade0c9.1587661326.git.aclaudi@redhat.com>
 From: Andrea Claudi <aclaudi@redhat.com>
 Date: Thu, 23 Apr 2020 18:56:14 +0200
 Subject: [PATCH] man: ip.8: Add missing vrf subcommand description
@@ -58,5 +55,5 @@ index e2bda2a2ea904..c425aaf1d506e 100644
  .br
  .RB "IP Command reference " ip-cref.ps
 -- 
-2.25.3
+2.25.4
 

@@ -1,5 +1,4 @@
 From 4cd2ea662ae3255713a7de44e496e6ed32ade0c9 Mon Sep 17 00:00:00 2001
-Message-Id: <4cd2ea662ae3255713a7de44e496e6ed32ade0c9.1587661326.git.aclaudi@redhat.com>
 From: Andrea Claudi <aclaudi@redhat.com>
 Date: Thu, 16 Apr 2020 12:41:48 +0200
 Subject: [PATCH] Update kernel headers
@@ -223,5 +222,5 @@ index 04f763cf53029..31fc51bdedb3c 100644
  	__u16 vid;
  	struct {
 -- 
-2.25.3
+2.25.4
 
