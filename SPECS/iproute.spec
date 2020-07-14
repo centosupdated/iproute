@@ -1,5 +1,5 @@
 %define rpmversion 5.3.0
-%define specrelease 4%{?dist}
+%define specrelease 5%{?dist}
 %define pkg_release %{specrelease}%{?buildid}
 
 Summary:            Advanced IP routing and network device configuration tools
@@ -42,6 +42,13 @@ Patch26:            0027-tc-m_tunnel_key-add-options-support-for-vxlan.patch
 Patch27:            0028-tc-m_tunnel_key-add-options-support-for-erpsan.patch
 Patch28:            0029-tc-f_flower-add-options-support-for-vxlan.patch
 Patch29:            0030-tc-f_flower-add-options-support-for-erspan.patch
+Patch30:            0031-devlink-Add-health-error-recovery-status-monitoring.patch
+Patch31:            0032-ss-allow-dumping-kTLS-info.patch
+Patch32:            0033-Import-tc_act-tc_ct.h-uapi-file.patch
+Patch33:            0034-tc-add-NLA_F_NESTED-flag-to-all-actions-options-nest.patch
+Patch34:            0035-tc-Introduce-tc-ct-action.patch
+Patch35:            0036-tc-flower-Add-matching-on-conntrack-info.patch
+Patch36:            0037-man-tc-ct.8-Add-manual-page-for-ct-tc-action.patch
 License:            GPLv2+ and Public Domain
 BuildRequires:      bison
 BuildRequires:      elfutils-libelf-devel
@@ -186,6 +193,15 @@ cat %{SOURCE3} >>%{buildroot}%{_sysconfdir}/iproute2/rt_dsfield
 %{_includedir}/iproute2/bpf_elf.h
 
 %changelog
+* Mon Jun 29 2020 Andrea Claudi <aclaudi@redhat.com> [5.3.0-5.el8]
+- man: tc-ct.8: Add manual page for ct tc action (Andrea Claudi) [1844637]
+- tc: flower: Add matching on conntrack info (Andrea Claudi) [1844637]
+- tc: Introduce tc ct action (Andrea Claudi) [1844637]
+- tc: add NLA_F_NESTED flag to all actions options nested block (Andrea Claudi) [1844637]
+- Import tc_act/tc_ct.h uapi file (Andrea Claudi) [1844637]
+- ss: allow dumping kTLS info (Andrea Claudi) [1812207]
+- devlink: Add health error recovery status monitoring (Andrea Claudi) [1821039]
+
 * Fri Jun 05 2020 Andrea Claudi <aclaudi@redhat.com> [5.3.0-4.el8]
 - tc: f_flower: add options support for erspan (Andrea Claudi) [1830485]
 - tc: f_flower: add options support for vxlan (Andrea Claudi) [1830485]
