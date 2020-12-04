@@ -1,7 +1,7 @@
 %global             cbq_version v0.7.3
 Summary:            Advanced IP routing and network device configuration tools
 Name:               iproute
-Version:            5.8.0
+Version:            5.9.0
 Release:            1%{?dist}
 URL:                http://kernel.org/pub/linux/utils/net/%{name}2/
 Source0:            http://kernel.org/pub/linux/utils/net/%{name}2/%{name}2-%{version}.tar.xz
@@ -23,6 +23,7 @@ BuildRequires:      linux-atm-libs-devel
 %endif
 %endif
 Provides:           /sbin/ip
+Provides:           iproute-doc = %{version}-%{release}
 Recommends:         %{name}-tc
 Requires:           psmisc
 Obsoletes:          iproute-doc < %{version}-%{release}
@@ -36,7 +37,7 @@ kernel.
 Summary:            Linux Traffic Control utility
 License:            GPLv2+
 Requires:           %{name}%{?_isa} = %{version}-%{release}
-Provides:           tc
+Provides:           /sbin/tc
 
 %description tc
 The Traffic Control utility manages queueing disciplines, their classes and
@@ -55,21 +56,13 @@ The libnetlink static library.
 %autosetup -p1 -n %{name}2-%{version}
 
 %build
-export CFLAGS='%{optflags}'
-export LDFLAGS='%{build_ldflags}'
-export LIBDIR='%{_libdir}'
-export IPT_LIB_DIR='/%{_lib}/xtables'
-./configure
-make %{?_smp_mflags}
+%configure
+%make_build
 
 %install
-export DESTDIR='%{buildroot}'
 export SBINDIR='%{_sbindir}'
-export MANDIR='%{_mandir}'
 export LIBDIR='%{_libdir}'
-export CONFDIR='%{_sysconfdir}/iproute2'
-export DOCDIR='%{_docdir}'
-make install
+%make_install
 
 # libnetlink
 install -D -m644 include/libnetlink.h %{buildroot}%{_includedir}/libnetlink.h
@@ -108,6 +101,9 @@ install -D -m644 lib/libnetlink.a %{buildroot}%{_libdir}/libnetlink.a
 %{_includedir}/iproute2/bpf_elf.h
 
 %changelog
+* Wed Dec 2 2020 Andrea Claudi <aclaudi@redhat.com> - 5.9.0-1
+- New version 5.9.0
+
 * Mon Aug 10 2020 Phil Sutter <psutter@redhat.com> - 5.8.0-1
 - New version 5.8.0
 
