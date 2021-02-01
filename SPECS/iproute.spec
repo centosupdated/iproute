@@ -1,5 +1,5 @@
 %define rpmversion 5.9.0
-%define specrelease 1%{?dist}
+%define specrelease 2%{?dist}
 %define pkg_release %{specrelease}%{?buildid}
 
 Summary:            Advanced IP routing and network device configuration tools
@@ -10,6 +10,14 @@ Group:              Applications/System
 URL:                http://kernel.org/pub/linux/utils/net/%{name}2/
 Source0:            http://kernel.org/pub/linux/utils/net/%{name}2/%{name}2-%{version}.tar.xz
 Source1:            rt_dsfield.deprecated
+Patch0:             0001-v5.9.0.patch
+Patch1:             0002-Update-kernel-headers.patch
+Patch2:             0003-m_vlan-add-pop_eth-and-push_eth-actions.patch
+Patch3:             0004-m_mpls-add-mac_push-action.patch
+Patch4:             0005-m_mpls-test-the-mac_push-action-after-modify.patch
+Patch5:             0006-tc-vlan-fix-help-and-error-message-strings.patch
+Patch6:             0007-tc-mpls-fix-manpage-example-and-help-message-string.patch
+Patch7:             0008-tc-flower-fix-json-output-with-mpls-lse.patch
 License:            GPLv2+ and Public Domain
 BuildRequires:      bison
 BuildRequires:      elfutils-libelf-devel
@@ -142,6 +150,15 @@ cat %{SOURCE1} >>%{buildroot}%{_sysconfdir}/iproute2/rt_dsfield
 %{_includedir}/iproute2/bpf_elf.h
 
 %changelog
+* Thu Jan 28 2021 Andrea Claudi <aclaudi@redhat.com> [5.9.0-2.el8]
+- tc: flower: fix json output with mpls lse (Andrea Claudi) [1885770]
+- tc-mpls: fix manpage example and help message string (Andrea Claudi) [1885770]
+- tc-vlan: fix help and error message strings (Andrea Claudi) [1885770]
+- m_mpls: test the 'mac_push' action after 'modify' (Andrea Claudi) [1885770]
+- m_mpls: add mac_push action (Andrea Claudi) [1885770]
+- m_vlan: add pop_eth and push_eth actions (Andrea Claudi) [1885770]
+- Update kernel headers (Andrea Claudi) [1885770]
+
 * Tue Nov 17 2020 Andrea Claudi <aclaudi@redhat.com> [5.9.0-1.el8]
 - Rebase iproute to v5.9.0 [1896011]
 
