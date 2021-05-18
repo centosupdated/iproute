@@ -1,5 +1,5 @@
-%define rpmversion 5.3.0
-%define specrelease 5%{?dist}
+%define rpmversion 5.9.0
+%define specrelease 4%{?dist}
 %define pkg_release %{specrelease}%{?buildid}
 
 Summary:            Advanced IP routing and network device configuration tools
@@ -9,46 +9,17 @@ Release:            %{pkg_release}
 Group:              Applications/System
 URL:                http://kernel.org/pub/linux/utils/net/%{name}2/
 Source0:            http://kernel.org/pub/linux/utils/net/%{name}2/%{name}2-%{version}.tar.xz
-Source1:            cbq-0000.example
-Source2:            avpkt
-Source3:            rt_dsfield.deprecated
-Patch0:             0001-Update-kernel-headers.patch
+Source1:            rt_dsfield.deprecated
+Patch0:             0001-v5.9.0.patch
 Patch1:             0002-Update-kernel-headers.patch
-Patch2:             0003-tc-implement-support-for-action-flags.patch
-Patch3:             0004-man-rdma-statistic-Add-filter-description.patch
-Patch4:             0005-man-rdma.8-Add-missing-resource-subcommand-descripti.patch
-Patch5:             0006-ip-xfrm-Fix-help-messages.patch
-Patch6:             0007-xfrm-not-try-to-delete-ipcomp-states-when-using-dele.patch
-Patch7:             0008-man-ip.8-Add-missing-vrf-subcommand-description.patch
-Patch8:             0009-nstat-print-useful-error-messages-in-abort-cases.patch
-Patch9:             0010-ip-link-xstats-fix-TX-IGMP-reports-string.patch
-Patch10:            0011-ip-fix-ip-route-show-json-output-for-multipath-nexth.patch
-Patch11:            0012-man-bridge.8-fix-bridge-link-show-description.patch
-Patch12:            0013-xfrm-also-check-for-ipv6-state-in-xfrm_state_keep.patch
-Patch13:            0014-Update-kernel-headers-and-import-udp.h.patch
-Patch14:            0015-ip-xfrm-add-espintcp-encapsulation.patch
-Patch15:            0016-Update-kernel-headers-and-import-mptcp.h.patch
-Patch16:            0017-add-support-for-mptcp-netlink-interface.patch
-Patch17:            0018-Update-kernel-headers.patch
-Patch18:            0019-Update-kernel-headers.patch
-Patch19:            0020-ss-allow-dumping-MPTCP-subflow-information.patch
-Patch20:            0021-man-mptcp-man-page.patch
-Patch21:            0022-man-ip.8-add-reference-to-mptcp-man-page.patch
-Patch22:            0023-Update-kernel-headers.patch
-Patch23:            0024-iproute_lwtunnel-add-options-support-for-geneve-meta.patch
-Patch24:            0025-iproute_lwtunnel-add-options-support-for-vxlan-metad.patch
-Patch25:            0026-iproute_lwtunnel-add-options-support-for-erspan-meta.patch
-Patch26:            0027-tc-m_tunnel_key-add-options-support-for-vxlan.patch
-Patch27:            0028-tc-m_tunnel_key-add-options-support-for-erpsan.patch
-Patch28:            0029-tc-f_flower-add-options-support-for-vxlan.patch
-Patch29:            0030-tc-f_flower-add-options-support-for-erspan.patch
-Patch30:            0031-devlink-Add-health-error-recovery-status-monitoring.patch
-Patch31:            0032-ss-allow-dumping-kTLS-info.patch
-Patch32:            0033-Import-tc_act-tc_ct.h-uapi-file.patch
-Patch33:            0034-tc-add-NLA_F_NESTED-flag-to-all-actions-options-nest.patch
-Patch34:            0035-tc-Introduce-tc-ct-action.patch
-Patch35:            0036-tc-flower-Add-matching-on-conntrack-info.patch
-Patch36:            0037-man-tc-ct.8-Add-manual-page-for-ct-tc-action.patch
+Patch2:             0003-m_vlan-add-pop_eth-and-push_eth-actions.patch
+Patch3:             0004-m_mpls-add-mac_push-action.patch
+Patch4:             0005-m_mpls-test-the-mac_push-action-after-modify.patch
+Patch5:             0006-tc-vlan-fix-help-and-error-message-strings.patch
+Patch6:             0007-tc-mpls-fix-manpage-example-and-help-message-string.patch
+Patch7:             0008-tc-flower-fix-json-output-with-mpls-lse.patch
+Patch8:             0009-iproute-force-rtm_dst_len-to-32-128.patch
+Patch9:             0010-iplink_bareudp-cleanup-help-message-and-man-page.patch
 License:            GPLv2+ and Public Domain
 BuildRequires:      bison
 BuildRequires:      elfutils-libelf-devel
@@ -127,15 +98,7 @@ export CONFDIR='%{_sysconfdir}/iproute2'
 export DOCDIR='%{_docdir}'
 %make_install
 
-install -m755 examples/cbqinit.eth1 ${DESTDIR}/${SBINDIR}/cbq
 echo '.so man8/tc-cbq.8' > %{buildroot}%{_mandir}/man8/cbq.8
-
-install -d -m755 %{buildroot}%{_sysconfdir}/sysconfig/cbq
-for config in \
-    %{SOURCE1} \
-    %{SOURCE2}
-    do install -m644 ${config} %{buildroot}%{_sysconfdir}/sysconfig/cbq
-done
 
 # libnetlink
 install -D -m644 include/libnetlink.h %{buildroot}%{_includedir}/libnetlink.h
@@ -145,13 +108,13 @@ install -D -m644 lib/libnetlink.a %{buildroot}%{_libdir}/libnetlink.a
 rm -rf '%{buildroot}%{_docdir}'
 
 # Append deprecated values to rt_dsfield for compatibility reasons
-cat %{SOURCE3} >>%{buildroot}%{_sysconfdir}/iproute2/rt_dsfield
+cat %{SOURCE1} >>%{buildroot}%{_sysconfdir}/iproute2/rt_dsfield
 
 %files
 %dir %{_sysconfdir}/iproute2
 %{!?_licensedir:%global license %%doc}
 %license COPYING
-%doc README README.iproute2+tc README.distribution README.lnstat
+%doc README README.devel
 %{_mandir}/man7/*
 %exclude %{_mandir}/man7/tc-*
 %{_mandir}/man8/*
@@ -160,21 +123,17 @@ cat %{SOURCE3} >>%{buildroot}%{_sysconfdir}/iproute2/rt_dsfield
 %attr(644,root,root) %config(noreplace) %{_sysconfdir}/iproute2/*
 %{_sbindir}/*
 %exclude %{_sbindir}/tc
-%exclude %{_sbindir}/cbq
+%{_datadir}/bash-completion/completions/devlink
 
 %files tc
 %{!?_licensedir:%global license %%doc}
 %license COPYING
-%doc README.iproute2+tc
 %{_mandir}/man7/tc-*
 %{_mandir}/man8/tc*
 %{_mandir}/man8/cbq*
 %dir %{_libdir}/tc/
 %{_libdir}/tc/*
 %{_sbindir}/tc
-%{_sbindir}/cbq
-%dir %{_sysconfdir}/sysconfig/cbq
-%config(noreplace) %{_sysconfdir}/sysconfig/cbq/*
 %{_datadir}/bash-completion/completions/tc
 
 %if ! 0%{?_module_build}
@@ -193,6 +152,24 @@ cat %{SOURCE3} >>%{buildroot}%{_sysconfdir}/iproute2/rt_dsfield
 %{_includedir}/iproute2/bpf_elf.h
 
 %changelog
+* Fri Mar 12 2021 Andrea Claudi <aclaudi@redhat.com> [5.9.0-4.el8]
+- iplink_bareudp: cleanup help message and man page (Andrea Claudi) [1912412]
+
+* Tue Feb 09 2021 Andrea Claudi <aclaudi@redhat.com> [5.9.0-3.el8]
+- iproute: force rtm_dst_len to 32/128 (Andrea Claudi) [1852038]
+
+* Thu Jan 28 2021 Andrea Claudi <aclaudi@redhat.com> [5.9.0-2.el8]
+- tc: flower: fix json output with mpls lse (Andrea Claudi) [1885770]
+- tc-mpls: fix manpage example and help message string (Andrea Claudi) [1885770]
+- tc-vlan: fix help and error message strings (Andrea Claudi) [1885770]
+- m_mpls: test the 'mac_push' action after 'modify' (Andrea Claudi) [1885770]
+- m_mpls: add mac_push action (Andrea Claudi) [1885770]
+- m_vlan: add pop_eth and push_eth actions (Andrea Claudi) [1885770]
+- Update kernel headers (Andrea Claudi) [1885770]
+
+* Tue Nov 17 2020 Andrea Claudi <aclaudi@redhat.com> [5.9.0-1.el8]
+- Rebase iproute to v5.9.0 [1896011]
+
 * Mon Jun 29 2020 Andrea Claudi <aclaudi@redhat.com> [5.3.0-5.el8]
 - man: tc-ct.8: Add manual page for ct tc action (Andrea Claudi) [1844637]
 - tc: flower: Add matching on conntrack info (Andrea Claudi) [1844637]
