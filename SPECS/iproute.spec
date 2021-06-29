@@ -1,11 +1,13 @@
 Summary:            Advanced IP routing and network device configuration tools
 Name:               iproute
 Version:            5.12.0
-Release:            0%{?dist}%{?buildid}
+Release:            1%{?dist}%{?buildid}
 Group:              Applications/System
 URL:                http://kernel.org/pub/linux/utils/net/%{name}2/
 Source0:            http://kernel.org/pub/linux/utils/net/%{name}2/%{name}2-%{version}.tar.xz
 Source1:            rt_dsfield.deprecated
+Patch0:             0001-tc-f_flower-Add-option-to-match-on-related-ct-state.patch
+Patch1:             0002-tc-f_flower-Add-missing-ct_state-flags-to-usage-desc.patch
 License:            GPLv2+ and Public Domain
 BuildRequires:      bison
 BuildRequires:      elfutils-libelf-devel
@@ -130,6 +132,10 @@ cat %{SOURCE1} >>%{buildroot}%{_sysconfdir}/iproute2/rt_dsfield
 %{_includedir}/iproute2/bpf_elf.h
 
 %changelog
+* Mon Jun 28 2021 Andrea Claudi <aclaudi@redhat.com> [5.12.0-1.el8]
+- tc: f_flower: Add missing ct_state flags to usage description (Andrea Claudi) [1957243]
+- tc: f_flower: Add option to match on related ct state (Andrea Claudi) [1957243]
+
 * Thu Apr 29 2021 Andrea Claudi <aclaudi@redhat.com> [5.12.0-0.el8]
 - New version 5.12.0 [1939382]
 
