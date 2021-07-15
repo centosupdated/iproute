@@ -2,7 +2,7 @@
 Summary:            Advanced IP routing and network device configuration tools
 Name:               iproute
 Version:            5.13.0
-Release:            1%{?dist}
+Release:            2%{?dist}
 URL:                http://kernel.org/pub/linux/utils/net/%{name}2/
 Source0:            http://kernel.org/pub/linux/utils/net/%{name}2/%{name}2-%{version}.tar.xz
 
@@ -25,7 +25,6 @@ BuildRequires:      linux-atm-libs-devel
 %endif
 Provides:           /sbin/ip
 Provides:           iproute-doc = %{version}-%{release}
-Recommends:         %{name}-tc
 Requires:           psmisc
 Obsoletes:          iproute-doc < %{version}-%{release}
 
