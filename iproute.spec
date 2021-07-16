@@ -2,7 +2,7 @@
 Summary:            Advanced IP routing and network device configuration tools
 Name:               iproute
 Version:            5.13.0
-Release:            2%{?dist}
+Release:            3%{?dist}
 URL:                http://kernel.org/pub/linux/utils/net/%{name}2/
 Source0:            http://kernel.org/pub/linux/utils/net/%{name}2/%{name}2-%{version}.tar.xz
 
@@ -101,6 +101,13 @@ install -D -m644 lib/libnetlink.a %{buildroot}%{_libdir}/libnetlink.a
 %{_includedir}/iproute2/bpf_elf.h
 
 %changelog
+* Fri Jul 16 2021 Andrea Claudi <aclaudi@redhat.com> [5.13.0-3.el9]
+- Fix changelog (Andrea Claudi) [1947854]
+- Add RHEL gating configuration (Aleksandra Fedorova)
+
+* Thu Jul 15 2021 Andrea Claudi <aclaudi@redhat.com> [5.13.0-2.el9]
+- Remove Recommends: iproute-tc from spec file (Andrea Claudi) [1947854]
+
 * Wed Jun 30 2021 Andrea Claudi <aclaudi@redhat.com> - 5.13.0-1
 - New version 5.13.0 (#1977898)
 
