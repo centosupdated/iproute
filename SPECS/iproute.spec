@@ -1,7 +1,7 @@
 Summary:            Advanced IP routing and network device configuration tools
 Name:               iproute
 Version:            5.12.0
-Release:            3%{?dist}%{?buildid}
+Release:            4%{?dist}%{?buildid}
 Group:              Applications/System
 URL:                http://kernel.org/pub/linux/utils/net/%{name}2/
 Source0:            http://kernel.org/pub/linux/utils/net/%{name}2/%{name}2-%{version}.tar.xz
@@ -16,6 +16,7 @@ Patch5:             0006-police-Add-support-for-json-output.patch
 Patch6:             0007-police-Fix-normal-output-back-to-what-it-was.patch
 Patch7:             0008-tc-u32-Fix-key-folding-in-sample-option.patch
 Patch8:             0009-tc-htb-improve-burst-error-messages.patch
+Patch9:             0010-lib-bpf_legacy-fix-bpffs-mount-when-sys-fs-bpf-exist.patch
 License:            GPLv2+ and Public Domain
 BuildRequires:      bison
 BuildRequires:      elfutils-libelf-devel
@@ -146,6 +147,9 @@ install -D -m644 %{SOURCE2} %{buildroot}%{_sysconfdir}/profile.d/iproute2.sh
 %{_includedir}/iproute2/bpf_elf.h
 
 %changelog
+* Thu Oct 07 2021 Andrea Claudi <aclaudi@redhat.com> [5.12.0-4.el8]
+- lib: bpf_legacy: fix bpffs mount when /sys/fs/bpf exists (Andrea Claudi) [1995082]
+
 * Thu Aug 12 2021 Andrea Claudi <aclaudi@redhat.com> [5.12.0-3.el8]
 - tc: htb: improve burst error messages (Andrea Claudi) [1910745]
 - tc: u32: Fix key folding in sample option (Andrea Claudi) [1979425]
