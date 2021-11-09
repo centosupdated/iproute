@@ -1,30 +1,28 @@
-%define rpmversion 5.9.0
-%define specrelease 4%{?dist}
-%define pkg_release %{specrelease}%{?buildid}
-
 Summary:            Advanced IP routing and network device configuration tools
 Name:               iproute
-Version:            %{rpmversion}
-Release:            %{pkg_release}
+Version:            5.12.0
+Release:            4%{?dist}%{?buildid}
 Group:              Applications/System
 URL:                http://kernel.org/pub/linux/utils/net/%{name}2/
 Source0:            http://kernel.org/pub/linux/utils/net/%{name}2/%{name}2-%{version}.tar.xz
 Source1:            rt_dsfield.deprecated
-Patch0:             0001-v5.9.0.patch
-Patch1:             0002-Update-kernel-headers.patch
-Patch2:             0003-m_vlan-add-pop_eth-and-push_eth-actions.patch
-Patch3:             0004-m_mpls-add-mac_push-action.patch
-Patch4:             0005-m_mpls-test-the-mac_push-action-after-modify.patch
-Patch5:             0006-tc-vlan-fix-help-and-error-message-strings.patch
-Patch6:             0007-tc-mpls-fix-manpage-example-and-help-message-string.patch
-Patch7:             0008-tc-flower-fix-json-output-with-mpls-lse.patch
-Patch8:             0009-iproute-force-rtm_dst_len-to-32-128.patch
-Patch9:             0010-iplink_bareudp-cleanup-help-message-and-man-page.patch
+Source2:            iproute2.sh
+Patch0:             0001-tc-f_flower-Add-option-to-match-on-related-ct-state.patch
+Patch1:             0002-tc-f_flower-Add-missing-ct_state-flags-to-usage-desc.patch
+Patch2:             0003-mptcp-add-support-for-port-based-endpoint.patch
+Patch3:             0004-Update-kernel-headers.patch
+Patch4:             0005-police-add-support-for-packet-per-second-rate-limiti.patch
+Patch5:             0006-police-Add-support-for-json-output.patch
+Patch6:             0007-police-Fix-normal-output-back-to-what-it-was.patch
+Patch7:             0008-tc-u32-Fix-key-folding-in-sample-option.patch
+Patch8:             0009-tc-htb-improve-burst-error-messages.patch
+Patch9:             0010-lib-bpf_legacy-fix-bpffs-mount-when-sys-fs-bpf-exist.patch
 License:            GPLv2+ and Public Domain
 BuildRequires:      bison
 BuildRequires:      elfutils-libelf-devel
 BuildRequires:      flex
 BuildRequires:      iptables-devel >= 1.4.5
+BuildRequires:      libbpf-devel
 BuildRequires:      libdb-devel
 BuildRequires:      libmnl-devel
 BuildRequires:      libselinux-devel
@@ -36,6 +34,7 @@ BuildRequires:      linux-atm-libs-devel
 %endif
 # For the UsrMove transition period
 Conflicts:          filesystem < 3
+Requires:           libbpf
 Provides:           /sbin/ip
 Obsoletes:          %{name} < 4.5.0-3
 
@@ -50,7 +49,7 @@ Group:              Applications/System
 License:            GPLv2+
 Obsoletes:          %{name} < 4.5.0-3
 Requires:           %{name}%{?_isa} = %{version}-%{release}
-Provides:           tc
+Provides:           /sbin/tc
 
 %description tc
 The Traffic Control utility manages queueing disciplines, their classes and
@@ -82,20 +81,12 @@ The libnetlink static library.
 %autosetup -p1 -n %{name}2-%{version}
 
 %build
-export CFLAGS="%{optflags} -fno-exceptions"
-export LDFLAGS="%{build_ldflags}"
-export LIBDIR=/%{_libdir}
-export IPT_LIB_DIR=/%{_lib}/xtables
-./configure
-make %{?_smp_mflags}
+%configure
+%make_build
 
 %install
-export DESTDIR='%{buildroot}'
 export SBINDIR='%{_sbindir}'
-export MANDIR='%{_mandir}'
 export LIBDIR='%{_libdir}'
-export CONFDIR='%{_sysconfdir}/iproute2'
-export DOCDIR='%{_docdir}'
 %make_install
 
 echo '.so man8/tc-cbq.8' > %{buildroot}%{_mandir}/man8/cbq.8
@@ -109,6 +100,9 @@ rm -rf '%{buildroot}%{_docdir}'
 
 # Append deprecated values to rt_dsfield for compatibility reasons
 cat %{SOURCE1} >>%{buildroot}%{_sysconfdir}/iproute2/rt_dsfield
+
+# use TC_LIB_DIR environment variable
+install -D -m644 %{SOURCE2} %{buildroot}%{_sysconfdir}/profile.d/iproute2.sh
 
 %files
 %dir %{_sysconfdir}/iproute2
@@ -128,6 +122,7 @@ cat %{SOURCE1} >>%{buildroot}%{_sysconfdir}/iproute2/rt_dsfield
 %files tc
 %{!?_licensedir:%global license %%doc}
 %license COPYING
+%{_sysconfdir}/profile.d/iproute2.sh
 %{_mandir}/man7/tc-*
 %{_mandir}/man8/tc*
 %{_mandir}/man8/cbq*
@@ -152,6 +147,28 @@ cat %{SOURCE1} >>%{buildroot}%{_sysconfdir}/iproute2/rt_dsfield
 %{_includedir}/iproute2/bpf_elf.h
 
 %changelog
+* Thu Oct 07 2021 Andrea Claudi <aclaudi@redhat.com> [5.12.0-4.el8]
+- lib: bpf_legacy: fix bpffs mount when /sys/fs/bpf exists (Andrea Claudi) [1995082]
+
+* Thu Aug 12 2021 Andrea Claudi <aclaudi@redhat.com> [5.12.0-3.el8]
+- tc: htb: improve burst error messages (Andrea Claudi) [1910745]
+- tc: u32: Fix key folding in sample option (Andrea Claudi) [1979425]
+- police: Fix normal output back to what it was (Andrea Claudi) [1981393]
+- police: Add support for json output (Andrea Claudi) [1981393]
+- police: add support for packet-per-second rate limiting (Andrea Claudi) [1981393]
+- Update kernel headers (Andrea Claudi) [1981393]
+- mptcp: add support for port based endpoint (Andrea Claudi) [1984733]
+
+* Fri Aug 08 2021 Andrea Claudi <aclaudi@redhat.com> [5.12.0-2.el8]
+- add build and run-time dependencies on libbpf (Andrea Claudi) [1990402]
+
+* Mon Jun 28 2021 Andrea Claudi <aclaudi@redhat.com> [5.12.0-1.el8]
+- tc: f_flower: Add missing ct_state flags to usage description (Andrea Claudi) [1957243]
+- tc: f_flower: Add option to match on related ct state (Andrea Claudi) [1957243]
+
+* Thu Apr 29 2021 Andrea Claudi <aclaudi@redhat.com> [5.12.0-0.el8]
+- New version 5.12.0 [1939382]
+
 * Fri Mar 12 2021 Andrea Claudi <aclaudi@redhat.com> [5.9.0-4.el8]
 - iplink_bareudp: cleanup help message and man page (Andrea Claudi) [1912412]
 
