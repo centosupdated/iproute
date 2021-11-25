@@ -1,42 +1,35 @@
 Summary:            Advanced IP routing and network device configuration tools
 Name:               iproute
-Version:            5.12.0
-Release:            4%{?dist}%{?buildid}
+Version:            5.15.0
+Release:            1%{?dist}%{?buildid}
 Group:              Applications/System
-URL:                http://kernel.org/pub/linux/utils/net/%{name}2/
-Source0:            http://kernel.org/pub/linux/utils/net/%{name}2/%{name}2-%{version}.tar.xz
+URL:                https://kernel.org/pub/linux/utils/net/%{name}2/
+Source0:            https://kernel.org/pub/linux/utils/net/%{name}2/%{name}2-%{version}.tar.xz
 Source1:            rt_dsfield.deprecated
-Source2:            iproute2.sh
-Patch0:             0001-tc-f_flower-Add-option-to-match-on-related-ct-state.patch
-Patch1:             0002-tc-f_flower-Add-missing-ct_state-flags-to-usage-desc.patch
-Patch2:             0003-mptcp-add-support-for-port-based-endpoint.patch
-Patch3:             0004-Update-kernel-headers.patch
-Patch4:             0005-police-add-support-for-packet-per-second-rate-limiti.patch
-Patch5:             0006-police-Add-support-for-json-output.patch
-Patch6:             0007-police-Fix-normal-output-back-to-what-it-was.patch
-Patch7:             0008-tc-u32-Fix-key-folding-in-sample-option.patch
-Patch8:             0009-tc-htb-improve-burst-error-messages.patch
-Patch9:             0010-lib-bpf_legacy-fix-bpffs-mount-when-sys-fs-bpf-exist.patch
+Patch0:             0001-configure-fix-parsing-issue-on-include_dir-option.patch
+Patch1:             0002-configure-fix-parsing-issue-on-libbpf_dir-option.patch
+Patch2:             0003-configure-fix-parsing-issue-with-more-than-one-value.patch
+Patch3:             0004-configure-simplify-options-parsing.patch
+Patch4:             0005-configure-support-param-value-style.patch
+Patch5:             0006-configure-add-the-prefix-option.patch
+Patch6:             0007-configure-add-the-libdir-option.patch
+
 License:            GPLv2+ and Public Domain
 BuildRequires:      bison
 BuildRequires:      elfutils-libelf-devel
 BuildRequires:      flex
+BuildRequires:      gcc
 BuildRequires:      iptables-devel >= 1.4.5
 BuildRequires:      libbpf-devel
+BuildRequires:      libcap-devel
 BuildRequires:      libdb-devel
 BuildRequires:      libmnl-devel
 BuildRequires:      libselinux-devel
+BuildRequires:      make
 BuildRequires:      pkgconfig
-%if ! 0%{?_module_build}
-%if 0%{?fedora}
-BuildRequires:      linux-atm-libs-devel
-%endif
-%endif
-# For the UsrMove transition period
-Conflicts:          filesystem < 3
 Requires:           libbpf
+Requires:           psmisc
 Provides:           /sbin/ip
-Obsoletes:          %{name} < 4.5.0-3
 
 %description
 The iproute package contains networking utilities (ip and rtmon, for example)
@@ -47,7 +40,6 @@ kernel.
 Summary:            Linux Traffic Control utility
 Group:              Applications/System
 License:            GPLv2+
-Obsoletes:          %{name} < 4.5.0-3
 Requires:           %{name}%{?_isa} = %{version}-%{release}
 Provides:           /sbin/tc
 
@@ -98,15 +90,11 @@ install -D -m644 lib/libnetlink.a %{buildroot}%{_libdir}/libnetlink.a
 # drop these files, iproute-doc package extracts files directly from _builddir
 rm -rf '%{buildroot}%{_docdir}'
 
-# Append deprecated values to rt_dsfield for compatibility reasons
+# append deprecated values to rt_dsfield for compatibility reasons
 cat %{SOURCE1} >>%{buildroot}%{_sysconfdir}/iproute2/rt_dsfield
-
-# use TC_LIB_DIR environment variable
-install -D -m644 %{SOURCE2} %{buildroot}%{_sysconfdir}/profile.d/iproute2.sh
 
 %files
 %dir %{_sysconfdir}/iproute2
-%{!?_licensedir:%global license %%doc}
 %license COPYING
 %doc README README.devel
 %{_mandir}/man7/*
@@ -120,9 +108,7 @@ install -D -m644 %{SOURCE2} %{buildroot}%{_sysconfdir}/profile.d/iproute2.sh
 %{_datadir}/bash-completion/completions/devlink
 
 %files tc
-%{!?_licensedir:%global license %%doc}
 %license COPYING
-%{_sysconfdir}/profile.d/iproute2.sh
 %{_mandir}/man7/tc-*
 %{_mandir}/man8/tc*
 %{_mandir}/man8/cbq*
@@ -133,13 +119,11 @@ install -D -m644 %{SOURCE2} %{buildroot}%{_sysconfdir}/profile.d/iproute2.sh
 
 %if ! 0%{?_module_build}
 %files doc
-%{!?_licensedir:%global license %%doc}
 %license COPYING
 %doc examples
 %endif
 
 %files devel
-%{!?_licensedir:%global license %%doc}
 %license COPYING
 %{_mandir}/man3/*
 %{_libdir}/libnetlink.a
@@ -147,6 +131,9 @@ install -D -m644 %{SOURCE2} %{buildroot}%{_sysconfdir}/profile.d/iproute2.sh
 %{_includedir}/iproute2/bpf_elf.h
 
 %changelog
+* Tue Nov 23 2021 Andrea Claudi <aclaudi@redhat.com> - 5.15.0-1.el8
+- New version 5.15.0 (Andrea Claudi) [2016061]
+
 * Thu Oct 07 2021 Andrea Claudi <aclaudi@redhat.com> [5.12.0-4.el8]
 - lib: bpf_legacy: fix bpffs mount when /sys/fs/bpf exists (Andrea Claudi) [1995082]
 
@@ -159,7 +146,7 @@ install -D -m644 %{SOURCE2} %{buildroot}%{_sysconfdir}/profile.d/iproute2.sh
 - Update kernel headers (Andrea Claudi) [1981393]
 - mptcp: add support for port based endpoint (Andrea Claudi) [1984733]
 
-* Fri Aug 08 2021 Andrea Claudi <aclaudi@redhat.com> [5.12.0-2.el8]
+* Fri Aug 06 2021 Andrea Claudi <aclaudi@redhat.com> [5.12.0-2.el8]
 - add build and run-time dependencies on libbpf (Andrea Claudi) [1990402]
 
 * Mon Jun 28 2021 Andrea Claudi <aclaudi@redhat.com> [5.12.0-1.el8]
