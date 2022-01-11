@@ -1,14 +1,20 @@
 Summary:            Advanced IP routing and network device configuration tools
 Name:               iproute
-Version:            5.13.0
-Release:            5%{?dist}%{?buildid}
-%if ! 0%{?fedora}
+Version:            5.15.0
+Release:            2%{?dist}%{?buildid}
+%if 0%{?rhel}
 Group:              Applications/System
 %endif
 URL:                https://kernel.org/pub/linux/utils/net/%{name}2/
 Source0:            https://kernel.org/pub/linux/utils/net/%{name}2/%{name}2-%{version}.tar.xz
-Source1:            iproute2.sh
-Source2:            rt_dsfield.deprecated
+Source1:            rt_dsfield.deprecated
+Patch0:             0001-configure-fix-parsing-issue-on-include_dir-option.patch
+Patch1:             0002-configure-fix-parsing-issue-on-libbpf_dir-option.patch
+Patch2:             0003-configure-fix-parsing-issue-with-more-than-one-value.patch
+Patch3:             0004-configure-simplify-options-parsing.patch
+Patch4:             0005-configure-support-param-value-style.patch
+Patch5:             0006-configure-add-the-prefix-option.patch
+Patch6:             0007-configure-add-the-libdir-option.patch
 
 License:            GPLv2+ and Public Domain
 BuildRequires:      bison
@@ -39,7 +45,7 @@ kernel.
 
 %package tc
 Summary:            Linux Traffic Control utility
-%if ! 0%{?fedora}
+%if 0%{?rhel}
 Group:              Applications/System
 %endif
 License:            GPLv2+
@@ -54,7 +60,7 @@ Linux.
 %if ! 0%{?_module_build}
 %package doc
 Summary:            Documentation for iproute2 utilities with examples
-%if ! 0%{?fedora}
+%if 0%{?rhel}
 Group:              Applications/System
 %endif
 License:            GPLv2+
@@ -66,7 +72,7 @@ The iproute documentation contains howtos and examples of settings.
 
 %package devel
 Summary:            iproute development files
-%if ! 0%{?fedora}
+%if 0%{?rhel}
 Group:              Development/Libraries
 %endif
 License:            GPLv2+
@@ -97,12 +103,9 @@ install -D -m644 lib/libnetlink.a %{buildroot}%{_libdir}/libnetlink.a
 # drop these files, iproute-doc package extracts files directly from _builddir
 rm -rf '%{buildroot}%{_docdir}'
 
-# use TC_LIB_DIR environment variable
-install -D -m644 %{SOURCE1} %{buildroot}%{_sysconfdir}/profile.d/iproute2.sh
-
-# RHEL: append deprecated values to rt_dsfield for compatibility reasons
+# append deprecated values to rt_dsfield for compatibility reasons
 %if ! 0%{?fedora}
-cat %{SOURCE2} >>%{buildroot}%{_sysconfdir}/iproute2/rt_dsfield
+cat %{SOURCE1} >>%{buildroot}%{_sysconfdir}/iproute2/rt_dsfield
 %endif
 
 %files
@@ -121,7 +124,6 @@ cat %{SOURCE2} >>%{buildroot}%{_sysconfdir}/iproute2/rt_dsfield
 
 %files tc
 %license COPYING
-%{_sysconfdir}/profile.d/iproute2.sh
 %{_mandir}/man7/tc-*
 %{_mandir}/man8/tc*
 %{_mandir}/man8/cbq*
@@ -144,11 +146,16 @@ cat %{SOURCE2} >>%{buildroot}%{_sysconfdir}/iproute2/rt_dsfield
 %{_includedir}/iproute2/bpf_elf.h
 
 %changelog
+* Thu Nov 25 2021 Andrea Claudi <aclaudi@redhat.com> - 5.15.0-2.el9
+- Fix gating.yaml [2009355]
+
+* Wed Nov 24 2021 Andrea Claudi <aclaudi@redhat.com> - 5.15.0-1.el9
+- New version 5.15.0 [2009355]
+
 * Wed Aug 18 2021 Andrea Claudi <aclaudi@redhat.com> - 5.13.0-5.el9
 - Add build and runtime dependency on libbpf (Andrea Claudi) [1994520]
 - Use TC_LIB_DIR environment variable (Andrea Claudi) [1994545]
 - Re-add iproute-doc package on the specfile (Andrea Claudi) [1994581]
-Resolves: rhbz#1938744, rhbz#1994520, rhbz#1994545, rhbz#1994581
 
 * Mon Aug 09 2021 Mohan Boddu <mboddu@redhat.com> - 5.13.0-4.el9
 - Rebuilt for IMA sigs, glibc 2.34, aarch64 flags
