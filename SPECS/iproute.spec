@@ -1,7 +1,7 @@
 Summary:            Advanced IP routing and network device configuration tools
 Name:               iproute
 Version:            5.15.0
-Release:            1%{?dist}%{?buildid}
+Release:            2%{?dist}%{?buildid}
 Group:              Applications/System
 URL:                https://kernel.org/pub/linux/utils/net/%{name}2/
 Source0:            https://kernel.org/pub/linux/utils/net/%{name}2/%{name}2-%{version}.tar.xz
@@ -13,6 +13,10 @@ Patch3:             0004-configure-simplify-options-parsing.patch
 Patch4:             0005-configure-support-param-value-style.patch
 Patch5:             0006-configure-add-the-prefix-option.patch
 Patch6:             0007-configure-add-the-libdir-option.patch
+Patch7:             0008-vdpa-align-uapi-headers.patch
+Patch8:             0009-vdpa-Enable-user-to-query-vdpa-device-config-layout.patch
+Patch9:             0010-vdpa-Enable-user-to-set-mac-address-of-vdpa-device.patch
+Patch10:            0011-vdpa-Enable-user-to-set-mtu-of-the-vdpa-device.patch
 
 License:            GPLv2+ and Public Domain
 BuildRequires:      bison
@@ -131,6 +135,12 @@ cat %{SOURCE1} >>%{buildroot}%{_sysconfdir}/iproute2/rt_dsfield
 %{_includedir}/iproute2/bpf_elf.h
 
 %changelog
+* Wed Jan 26 2022 Andrea Claudi <aclaudi@redhat.com> - 5.15.0-2.el8
+- vdpa: Enable user to set mtu of the vdpa device (Andrea Claudi) [2036880]
+- vdpa: Enable user to set mac address of vdpa device (Andrea Claudi) [2036880]
+- vdpa: Enable user to query vdpa device config layout (Andrea Claudi) [2036880]
+- vdpa: align uapi headers (Andrea Claudi) [2036880]
+
 * Tue Nov 23 2021 Andrea Claudi <aclaudi@redhat.com> - 5.15.0-1.el8
 - New version 5.15.0 (Andrea Claudi) [2016061]
 
