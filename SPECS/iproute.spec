@@ -1,8 +1,10 @@
 Summary:            Advanced IP routing and network device configuration tools
 Name:               iproute
 Version:            5.15.0
-Release:            2%{?dist}%{?buildid}
+Release:            3%{?dist}%{?buildid}
+%if 0%{?rhel}
 Group:              Applications/System
+%endif
 URL:                https://kernel.org/pub/linux/utils/net/%{name}2/
 Source0:            https://kernel.org/pub/linux/utils/net/%{name}2/%{name}2-%{version}.tar.xz
 Source1:            rt_dsfield.deprecated
@@ -17,6 +19,8 @@ Patch7:             0008-vdpa-align-uapi-headers.patch
 Patch8:             0009-vdpa-Enable-user-to-query-vdpa-device-config-layout.patch
 Patch9:             0010-vdpa-Enable-user-to-set-mac-address-of-vdpa-device.patch
 Patch10:            0011-vdpa-Enable-user-to-set-mtu-of-the-vdpa-device.patch
+Patch11:            0012-tc-u32-add-support-for-json-output.patch
+Patch12:            0013-tc-u32-add-json-support-in-print_raw-print_ipv4-prin.patch
 
 License:            GPLv2+ and Public Domain
 BuildRequires:      bison
@@ -135,6 +139,10 @@ cat %{SOURCE1} >>%{buildroot}%{_sysconfdir}/iproute2/rt_dsfield
 %{_includedir}/iproute2/bpf_elf.h
 
 %changelog
+* Mon Feb 07 2022 Andrea Claudi <aclaudi@redhat.com> - 5.15.0-3.el8
+- tc: u32: add json support in `print_raw`, `print_ipv4`, `print_ipv6` (Andrea Claudi) [1989591]
+- tc: u32: add support for json output (Andrea Claudi) [1989591]
+
 * Wed Jan 26 2022 Andrea Claudi <aclaudi@redhat.com> - 5.15.0-2.el8
 - vdpa: Enable user to set mtu of the vdpa device (Andrea Claudi) [2036880]
 - vdpa: Enable user to set mac address of vdpa device (Andrea Claudi) [2036880]
