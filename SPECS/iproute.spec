@@ -1,7 +1,7 @@
 Summary:            Advanced IP routing and network device configuration tools
 Name:               iproute
 Version:            5.15.0
-Release:            3%{?dist}%{?buildid}
+Release:            4%{?dist}%{?buildid}
 %if 0%{?rhel}
 Group:              Applications/System
 %endif
@@ -21,6 +21,13 @@ Patch9:             0010-vdpa-Enable-user-to-set-mac-address-of-vdpa-device.patc
 Patch10:            0011-vdpa-Enable-user-to-set-mtu-of-the-vdpa-device.patch
 Patch11:            0012-tc-u32-add-support-for-json-output.patch
 Patch12:            0013-tc-u32-add-json-support-in-print_raw-print_ipv4-prin.patch
+Patch13:            0014-Update-kernel-headers-and-import-virtio_net.patch
+Patch14:            0015-uapi-update-vdpa.h.patch
+Patch15:            0016-vdpa-Remove-unsupported-command-line-option.patch
+Patch16:            0017-vdpa-Allow-for-printing-negotiated-features-of-a-dev.patch
+Patch17:            0018-vdpa-Support-for-configuring-max-VQ-pairs-for-a-devi.patch
+Patch18:            0019-vdpa-Support-reading-device-features.patch
+Patch19:            0020-vdpa-Update-man-page-with-added-support-to-configure.patch
 
 License:            GPLv2+ and Public Domain
 BuildRequires:      bison
@@ -139,6 +146,15 @@ cat %{SOURCE1} >>%{buildroot}%{_sysconfdir}/iproute2/rt_dsfield
 %{_includedir}/iproute2/bpf_elf.h
 
 %changelog
+* Mon Mar 21 2022 Andrea Claudi <aclaudi@redhat.com> - 5.15.0-4.el8
+- vdpa: Update man page with added support to configure max vq pair (Andrea Claudi) [2056827]
+- vdpa: Support reading device features (Andrea Claudi) [2056827]
+- vdpa: Support for configuring max VQ pairs for a device (Andrea Claudi) [2056827]
+- vdpa: Allow for printing negotiated features of a device (Andrea Claudi) [2056827]
+- vdpa: Remove unsupported command line option (Andrea Claudi) [2056827]
+- uapi: update vdpa.h (Andrea Claudi) [2056827]
+- Update kernel headers and import virtio_net (Andrea Claudi) [2056827]
+
 * Mon Feb 07 2022 Andrea Claudi <aclaudi@redhat.com> - 5.15.0-3.el8
 - tc: u32: add json support in `print_raw`, `print_ipv4`, `print_ipv6` (Andrea Claudi) [1989591]
 - tc: u32: add support for json output (Andrea Claudi) [1989591]
