@@ -1,7 +1,7 @@
 Summary:            Advanced IP routing and network device configuration tools
 Name:               iproute
 Version:            5.15.0
-Release:            2%{?dist}%{?buildid}
+Release:            2.2%{?dist}%{?buildid}
 %if 0%{?rhel}
 Group:              Applications/System
 %endif
@@ -15,6 +15,17 @@ Patch3:             0004-configure-simplify-options-parsing.patch
 Patch4:             0005-configure-support-param-value-style.patch
 Patch5:             0006-configure-add-the-prefix-option.patch
 Patch6:             0007-configure-add-the-libdir-option.patch
+Patch7:             0008-Update-kernel-headers-and-import-virtio_net.patch
+Patch8:             0009-vdpa-align-uapi-headers.patch
+Patch9:             0010-uapi-update-vdpa.h.patch
+Patch10:            0011-vdpa-Enable-user-to-query-vdpa-device-config-layout.patch
+Patch11:            0012-vdpa-Enable-user-to-set-mac-address-of-vdpa-device.patch
+Patch12:            0013-vdpa-Enable-user-to-set-mtu-of-the-vdpa-device.patch
+Patch13:            0014-vdpa-Remove-unsupported-command-line-option.patch
+Patch14:            0015-vdpa-Allow-for-printing-negotiated-features-of-a-dev.patch
+Patch15:            0016-vdpa-Support-for-configuring-max-VQ-pairs-for-a-devi.patch
+Patch16:            0017-vdpa-Support-reading-device-features.patch
+Patch17:            0018-vdpa-Update-man-page-with-added-support-to-configure.patch
 
 License:            GPLv2+ and Public Domain
 BuildRequires:      bison
@@ -146,6 +157,22 @@ cat %{SOURCE1} >>%{buildroot}%{_sysconfdir}/iproute2/rt_dsfield
 %{_includedir}/iproute2/bpf_elf.h
 
 %changelog
+* Tue Mar 22 2022 Andrea Claudi <aclaudi@redhat.com> - 5.15.0-2.2.el9
+- Fix changelog
+
+* Tue Mar 22 2022 Andrea Claudi <aclaudi@redhat.com> - 5.15.0-2.1.el9
+- vdpa: Update man page with added support to configure max vq pair (Andrea Claudi) [2059427]
+- vdpa: Support reading device features (Andrea Claudi) [2059427]
+- vdpa: Support for configuring max VQ pairs for a device (Andrea Claudi) [2059427]
+- vdpa: Allow for printing negotiated features of a device (Andrea Claudi) [2059427]
+- vdpa: Remove unsupported command line option (Andrea Claudi) [2059427]
+- vdpa: Enable user to set mtu of the vdpa device (Andrea Claudi) [2059427]
+- vdpa: Enable user to set mac address of vdpa device (Andrea Claudi) [2059427]
+- vdpa: Enable user to query vdpa device config layout (Andrea Claudi) [2059427]
+- uapi: update vdpa.h (Andrea Claudi) [2059427]
+- vdpa: align uapi headers (Andrea Claudi) [2059427]
+- Update kernel headers and import virtio_net (Andrea Claudi) [2059427]
+
 * Thu Nov 25 2021 Andrea Claudi <aclaudi@redhat.com> - 5.15.0-2.el9
 - Fix gating.yaml [2009355]
 
