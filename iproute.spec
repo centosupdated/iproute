@@ -1,20 +1,13 @@
 Summary:            Advanced IP routing and network device configuration tools
 Name:               iproute
-Version:            5.15.0
-Release:            2%{?dist}%{?buildid}
+Version:            5.18.0
+Release:            1%{?dist}%{?buildid}
 %if 0%{?rhel}
 Group:              Applications/System
 %endif
 URL:                https://kernel.org/pub/linux/utils/net/%{name}2/
 Source0:            https://kernel.org/pub/linux/utils/net/%{name}2/%{name}2-%{version}.tar.xz
 Source1:            rt_dsfield.deprecated
-Patch0:             0001-configure-fix-parsing-issue-on-include_dir-option.patch
-Patch1:             0002-configure-fix-parsing-issue-on-libbpf_dir-option.patch
-Patch2:             0003-configure-fix-parsing-issue-with-more-than-one-value.patch
-Patch3:             0004-configure-simplify-options-parsing.patch
-Patch4:             0005-configure-support-param-value-style.patch
-Patch5:             0006-configure-add-the-prefix-option.patch
-Patch6:             0007-configure-add-the-libdir-option.patch
 
 License:            GPLv2+ and Public Domain
 BuildRequires:      bison
@@ -120,6 +113,7 @@ cat %{SOURCE1} >>%{buildroot}%{_sysconfdir}/iproute2/rt_dsfield
 %attr(644,root,root) %config(noreplace) %{_sysconfdir}/iproute2/*
 %{_sbindir}/*
 %exclude %{_sbindir}/tc
+%exclude %{_sbindir}/routel
 %{_datadir}/bash-completion/completions/devlink
 
 %files tc
@@ -146,6 +140,9 @@ cat %{SOURCE1} >>%{buildroot}%{_sysconfdir}/iproute2/rt_dsfield
 %{_includedir}/iproute2/bpf_elf.h
 
 %changelog
+* Wed Jun 15 2022 Andrea Claudi <aclaudi@redhat.com> - 5.18.0-1.el9
+- New version 5.18.0 [2074608]
+
 * Thu Nov 25 2021 Andrea Claudi <aclaudi@redhat.com> - 5.15.0-2.el9
 - Fix gating.yaml [2009355]
 
