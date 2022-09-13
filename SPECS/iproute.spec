@@ -1,7 +1,7 @@
 Summary:            Advanced IP routing and network device configuration tools
 Name:               iproute
 Version:            5.15.0
-Release:            4%{?dist}%{?buildid}
+Release:            4%{?dist}.1%{?buildid}
 %if 0%{?rhel}
 Group:              Applications/System
 %endif
@@ -28,6 +28,7 @@ Patch16:            0017-vdpa-Allow-for-printing-negotiated-features-of-a-dev.pa
 Patch17:            0018-vdpa-Support-for-configuring-max-VQ-pairs-for-a-devi.patch
 Patch18:            0019-vdpa-Support-reading-device-features.patch
 Patch19:            0020-vdpa-Update-man-page-with-added-support-to-configure.patch
+Patch20:            0021-tc-flower-Fix-buffer-overflow-on-large-labels.patch
 
 License:            GPLv2+ and Public Domain
 BuildRequires:      bison
@@ -42,6 +43,11 @@ BuildRequires:      libmnl-devel
 BuildRequires:      libselinux-devel
 BuildRequires:      make
 BuildRequires:      pkgconfig
+%if ! 0%{?_module_build}
+%if 0%{?fedora}
+BuildRequires:      linux-atm-libs-devel
+%endif
+%endif
 Requires:           libbpf
 Requires:           psmisc
 Provides:           /sbin/ip
@@ -53,7 +59,9 @@ kernel.
 
 %package tc
 Summary:            Linux Traffic Control utility
+%if 0%{?rhel}
 Group:              Applications/System
+%endif
 License:            GPLv2+
 Requires:           %{name}%{?_isa} = %{version}-%{release}
 Provides:           /sbin/tc
@@ -66,7 +74,9 @@ Linux.
 %if ! 0%{?_module_build}
 %package doc
 Summary:            Documentation for iproute2 utilities with examples
+%if 0%{?rhel}
 Group:              Applications/System
+%endif
 License:            GPLv2+
 Requires:           %{name} = %{version}-%{release}
 
@@ -76,7 +86,9 @@ The iproute documentation contains howtos and examples of settings.
 
 %package devel
 Summary:            iproute development files
+%if 0%{?rhel}
 Group:              Development/Libraries
+%endif
 License:            GPLv2+
 Requires:           %{name} = %{version}-%{release}
 Provides:           iproute-static = %{version}-%{release}
@@ -106,7 +118,9 @@ install -D -m644 lib/libnetlink.a %{buildroot}%{_libdir}/libnetlink.a
 rm -rf '%{buildroot}%{_docdir}'
 
 # append deprecated values to rt_dsfield for compatibility reasons
+%if ! 0%{?fedora}
 cat %{SOURCE1} >>%{buildroot}%{_sysconfdir}/iproute2/rt_dsfield
+%endif
 
 %files
 %dir %{_sysconfdir}/iproute2
@@ -146,6 +160,9 @@ cat %{SOURCE1} >>%{buildroot}%{_sysconfdir}/iproute2/rt_dsfield
 %{_includedir}/iproute2/bpf_elf.h
 
 %changelog
+* Mon Jul 11 2022 Andrea Claudi <aclaudi@redhat.com> - 5.15.0-4.el8_6.1
+- tc: flower: Fix buffer overflow on large labels (Andrea Claudi) [2099364]
+
 * Mon Mar 21 2022 Andrea Claudi <aclaudi@redhat.com> - 5.15.0-4.el8
 - vdpa: Update man page with added support to configure max vq pair (Andrea Claudi) [2056827]
 - vdpa: Support reading device features (Andrea Claudi) [2056827]
