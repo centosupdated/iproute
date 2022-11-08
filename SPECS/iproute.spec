@@ -1,34 +1,13 @@
 Summary:            Advanced IP routing and network device configuration tools
 Name:               iproute
-Version:            5.15.0
-Release:            4%{?dist}.1%{?buildid}
+Version:            5.18.0
+Release:            1%{?dist}%{?buildid}
 %if 0%{?rhel}
 Group:              Applications/System
 %endif
 URL:                https://kernel.org/pub/linux/utils/net/%{name}2/
 Source0:            https://kernel.org/pub/linux/utils/net/%{name}2/%{name}2-%{version}.tar.xz
 Source1:            rt_dsfield.deprecated
-Patch0:             0001-configure-fix-parsing-issue-on-include_dir-option.patch
-Patch1:             0002-configure-fix-parsing-issue-on-libbpf_dir-option.patch
-Patch2:             0003-configure-fix-parsing-issue-with-more-than-one-value.patch
-Patch3:             0004-configure-simplify-options-parsing.patch
-Patch4:             0005-configure-support-param-value-style.patch
-Patch5:             0006-configure-add-the-prefix-option.patch
-Patch6:             0007-configure-add-the-libdir-option.patch
-Patch7:             0008-vdpa-align-uapi-headers.patch
-Patch8:             0009-vdpa-Enable-user-to-query-vdpa-device-config-layout.patch
-Patch9:             0010-vdpa-Enable-user-to-set-mac-address-of-vdpa-device.patch
-Patch10:            0011-vdpa-Enable-user-to-set-mtu-of-the-vdpa-device.patch
-Patch11:            0012-tc-u32-add-support-for-json-output.patch
-Patch12:            0013-tc-u32-add-json-support-in-print_raw-print_ipv4-prin.patch
-Patch13:            0014-Update-kernel-headers-and-import-virtio_net.patch
-Patch14:            0015-uapi-update-vdpa.h.patch
-Patch15:            0016-vdpa-Remove-unsupported-command-line-option.patch
-Patch16:            0017-vdpa-Allow-for-printing-negotiated-features-of-a-dev.patch
-Patch17:            0018-vdpa-Support-for-configuring-max-VQ-pairs-for-a-devi.patch
-Patch18:            0019-vdpa-Support-reading-device-features.patch
-Patch19:            0020-vdpa-Update-man-page-with-added-support-to-configure.patch
-Patch20:            0021-tc-flower-Fix-buffer-overflow-on-large-labels.patch
 
 License:            GPLv2+ and Public Domain
 BuildRequires:      bison
@@ -134,6 +113,7 @@ cat %{SOURCE1} >>%{buildroot}%{_sysconfdir}/iproute2/rt_dsfield
 %attr(644,root,root) %config(noreplace) %{_sysconfdir}/iproute2/*
 %{_sbindir}/*
 %exclude %{_sbindir}/tc
+%exclude %{_sbindir}/routel
 %{_datadir}/bash-completion/completions/devlink
 
 %files tc
@@ -160,8 +140,8 @@ cat %{SOURCE1} >>%{buildroot}%{_sysconfdir}/iproute2/rt_dsfield
 %{_includedir}/iproute2/bpf_elf.h
 
 %changelog
-* Mon Jul 11 2022 Andrea Claudi <aclaudi@redhat.com> - 5.15.0-4.el8_6.1
-- tc: flower: Fix buffer overflow on large labels (Andrea Claudi) [2099364]
+* Wed Jun 08 2022 Wen Liang <wenliang@redhat.com> - 5.18.0-1.el8
+- New version 5.18.0 [2074607]
 
 * Mon Mar 21 2022 Andrea Claudi <aclaudi@redhat.com> - 5.15.0-4.el8
 - vdpa: Update man page with added support to configure max vq pair (Andrea Claudi) [2056827]
