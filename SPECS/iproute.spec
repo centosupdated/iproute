@@ -1,31 +1,13 @@
 Summary:            Advanced IP routing and network device configuration tools
 Name:               iproute
-Version:            5.15.0
-Release:            2.2%{?dist}%{?buildid}
+Version:            5.18.0
+Release:            1%{?dist}%{?buildid}
 %if 0%{?rhel}
 Group:              Applications/System
 %endif
 URL:                https://kernel.org/pub/linux/utils/net/%{name}2/
 Source0:            https://kernel.org/pub/linux/utils/net/%{name}2/%{name}2-%{version}.tar.xz
 Source1:            rt_dsfield.deprecated
-Patch0:             0001-configure-fix-parsing-issue-on-include_dir-option.patch
-Patch1:             0002-configure-fix-parsing-issue-on-libbpf_dir-option.patch
-Patch2:             0003-configure-fix-parsing-issue-with-more-than-one-value.patch
-Patch3:             0004-configure-simplify-options-parsing.patch
-Patch4:             0005-configure-support-param-value-style.patch
-Patch5:             0006-configure-add-the-prefix-option.patch
-Patch6:             0007-configure-add-the-libdir-option.patch
-Patch7:             0008-Update-kernel-headers-and-import-virtio_net.patch
-Patch8:             0009-vdpa-align-uapi-headers.patch
-Patch9:             0010-uapi-update-vdpa.h.patch
-Patch10:            0011-vdpa-Enable-user-to-query-vdpa-device-config-layout.patch
-Patch11:            0012-vdpa-Enable-user-to-set-mac-address-of-vdpa-device.patch
-Patch12:            0013-vdpa-Enable-user-to-set-mtu-of-the-vdpa-device.patch
-Patch13:            0014-vdpa-Remove-unsupported-command-line-option.patch
-Patch14:            0015-vdpa-Allow-for-printing-negotiated-features-of-a-dev.patch
-Patch15:            0016-vdpa-Support-for-configuring-max-VQ-pairs-for-a-devi.patch
-Patch16:            0017-vdpa-Support-reading-device-features.patch
-Patch17:            0018-vdpa-Update-man-page-with-added-support-to-configure.patch
 
 License:            GPLv2+ and Public Domain
 BuildRequires:      bison
@@ -131,6 +113,7 @@ cat %{SOURCE1} >>%{buildroot}%{_sysconfdir}/iproute2/rt_dsfield
 %attr(644,root,root) %config(noreplace) %{_sysconfdir}/iproute2/*
 %{_sbindir}/*
 %exclude %{_sbindir}/tc
+%exclude %{_sbindir}/routel
 %{_datadir}/bash-completion/completions/devlink
 
 %files tc
@@ -157,21 +140,8 @@ cat %{SOURCE1} >>%{buildroot}%{_sysconfdir}/iproute2/rt_dsfield
 %{_includedir}/iproute2/bpf_elf.h
 
 %changelog
-* Tue Mar 22 2022 Andrea Claudi <aclaudi@redhat.com> - 5.15.0-2.2.el9
-- Fix changelog
-
-* Tue Mar 22 2022 Andrea Claudi <aclaudi@redhat.com> - 5.15.0-2.1.el9
-- vdpa: Update man page with added support to configure max vq pair (Andrea Claudi) [2059427]
-- vdpa: Support reading device features (Andrea Claudi) [2059427]
-- vdpa: Support for configuring max VQ pairs for a device (Andrea Claudi) [2059427]
-- vdpa: Allow for printing negotiated features of a device (Andrea Claudi) [2059427]
-- vdpa: Remove unsupported command line option (Andrea Claudi) [2059427]
-- vdpa: Enable user to set mtu of the vdpa device (Andrea Claudi) [2059427]
-- vdpa: Enable user to set mac address of vdpa device (Andrea Claudi) [2059427]
-- vdpa: Enable user to query vdpa device config layout (Andrea Claudi) [2059427]
-- uapi: update vdpa.h (Andrea Claudi) [2059427]
-- vdpa: align uapi headers (Andrea Claudi) [2059427]
-- Update kernel headers and import virtio_net (Andrea Claudi) [2059427]
+* Wed Jun 15 2022 Andrea Claudi <aclaudi@redhat.com> - 5.18.0-1.el9
+- New version 5.18.0 [2074608]
 
 * Thu Nov 25 2021 Andrea Claudi <aclaudi@redhat.com> - 5.15.0-2.el9
 - Fix gating.yaml [2009355]
