@@ -1,7 +1,7 @@
 Summary:            Advanced IP routing and network device configuration tools
 Name:               iproute
-Version:            6.0.0
-Release:            2%{?dist}%{?buildid}
+Version:            6.1.0
+Release:            1%{?dist}%{?buildid}
 %if 0%{?rhel}
 Group:              Applications/System
 %endif
@@ -140,6 +140,9 @@ cat %{SOURCE1} >>%{buildroot}%{_sysconfdir}/iproute2/rt_dsfield
 %{_includedir}/iproute2/bpf_elf.h
 
 %changelog
+* Sat Jan 28 2023 Andrea Claudi <aclaudi@redhat.com> - 6.1.0-1.el9
+- New version 6.1.0 [2155604]
+
 * Fri Jan 06 2023 Viktor Malik <vmalik@redhat.com> - 6.0.0-2.el9
 - Rebuild for libbpf 1.0.0 [2158727]
 
