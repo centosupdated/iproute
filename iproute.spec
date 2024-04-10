@@ -1,17 +1,13 @@
 Summary:            Advanced IP routing and network device configuration tools
 Name:               iproute
-Version:            6.7.0
-Release:            2.1%{?dist}%{?buildid}
+Version:            6.8.0
+Release:            0.1%{?dist}%{?buildid}
 %if 0%{?rhel}
 Group:              Applications/System
 %endif
 URL:                https://kernel.org/pub/linux/utils/net/%{name}2/
 Source0:            https://kernel.org/pub/linux/utils/net/%{name}2/%{name}2-%{version}.tar.xz
 Source1:            rt_dsfield.deprecated
-
-Patch0001: 0001-ss-add-support-for-BPF-socket-local-storage.patch
-Patch0002: 0002-ss-pretty-print-BPF-socket-local-storage.patch
-Patch0003: 0003-ss-update-man-page-to-document-bpf-maps-and-bpf-map-.patch
 
 License:            GPL-2.0-or-later AND NIST-PD
 BuildRequires:      bison
@@ -143,6 +139,9 @@ cat %{SOURCE1} >>%{buildroot}%{_datadir}/iproute2/rt_dsfield
 %{_includedir}/iproute2/bpf_elf.h
 
 %changelog
+* Wed Apr 10 2024 Quentin Deslandes <qde@naccy.de> - 6.8.0-0.1.el9
+- New version 6.8.0.
+
 * Thu Feb 29 2024 Quentin Deslandes <qde@naccy.de> - 6.7.0-2.1.el9
 - ss: add support for BPF socket-local storage
 - ss: pretty-print BPF socket-local storage
